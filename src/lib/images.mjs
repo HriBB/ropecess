@@ -24,8 +24,10 @@ const photosDir = path.join(root, 'assets/photos')
 const cacheDir = path.join(root, 'node_modules/.cache/ropecess-img')
 
 /** Change to throw away every cached file, e.g. after changing how files are encoded. */
-const ENCODER = 'webp-q76-e5-v1'
+const ENCODER = 'webp-e5-v1'
 const DEFAULT_WIDTHS = [480, 800, 1200, 1600]
+/** WebP quality unless a picture asks for another: lower only where a scrim or text lies over the photo. */
+const DEFAULT_QUALITY = 76
 
 /** key → { file, width, height, hash } */
 const photos = new Map()
@@ -96,18 +98,18 @@ function fitWidths(widths, cropWidth) {
  * The files of one photo at one shape: [{ url, width, height }], narrowest first.
  * Asking for them is what puts them on the list writeImages() works through.
  */
-export function variants(key, { ratio, focus, widths = DEFAULT_WIDTHS } = {}) {
+export function variants(key, { ratio, focus, widths = DEFAULT_WIDTHS, quality = DEFAULT_QUALITY } = {}) {
   const master = photo(key)
   const crop = cropBox(master, ratio, focus)
   const shape = ratio ? `-${ratio.replace('/', 'x')}` : ''
   return fitWidths(widths, crop.width).map((width) => {
     const height = Math.round((width * crop.height) / crop.width)
     const hash = createHash('sha1')
-      .update([master.hash, crop.left, crop.top, crop.width, crop.height, width, ENCODER].join('|'))
+      .update([master.hash, crop.left, crop.top, crop.width, crop.height, width, quality, ENCODER].join('|'))
       .digest('hex')
       .slice(0, 8)
     const name = `${key}${shape}-${width}.${hash}.webp`
-    jobs.set(name, { file: master.file, crop, width, height })
+    jobs.set(name, { file: master.file, crop, width, height, quality })
     return { url: `/img/${name}`, width, height }
   })
 }
@@ -125,12 +127,18 @@ export function imageUrl(key, { ratio, focus, width = 1200 } = {}) {
  *   sizes   how wide the layout draws it, e.g. "(min-width: 1024px) 50vw, 100vw"
  *   ratio   crop to this shape, e.g. "4/5"; leave out for the photo's own shape
  *   focus   [x, y] fractions the crop keeps in view
+ *   quality WebP quality, for a photo that lies under a scrim or text (default 76)
  *   eager   true for the one picture that is the page's largest above the fold
+ *   priority   false keeps an eager picture from claiming high priority, for one
+ *              that is above the fold only on some screens (default: as eager)
  * width and height are always set, so the page never shifts while it loads.
  */
-export function img(key, { alt, sizes = '100vw', ratio, focus, widths, eager = false, cls } = {}) {
+export function img(
+  key,
+  { alt, sizes = '100vw', ratio, focus, widths, quality, eager = false, priority = eager, cls } = {},
+) {
   if (alt === undefined) throw new Error(`images: photo "${key}" needs an alt text ('' if it only decorates)`)
-  const files = variants(key, { ratio, focus, widths })
+  const files = variants(key, { ratio, focus, widths, quality })
   const largest = files.at(-1)
   // The fallback src is a middle width: fine on any screen that ignores srcset.
   const fallback = files[Math.floor((files.length - 1) / 2)]
@@ -142,7 +150,7 @@ export function img(key, { alt, sizes = '100vw', ratio, focus, widths, eager = f
     height: largest.height,
     alt,
     class: cls,
-    fetchpriority: eager ? 'high' : undefined,
+    fetchpriority: priority ? 'high' : undefined,
     loading: eager ? undefined : 'lazy',
     decoding: eager ? undefined : 'async',
   })}>`
@@ -155,8 +163,8 @@ export function img(key, { alt, sizes = '100vw', ratio, focus, widths, eager = f
  *   sources: [{ media: '(min-width: 1024px)', ratio: '16/9', sizes: '100vw' }]
  */
 export function picture(key, { sources = [], ...fallback }) {
-  const tags = sources.map(({ media, ratio, focus, widths, sizes = '100vw' }) => {
-    const files = variants(key, { ratio, focus, widths })
+  const tags = sources.map(({ media, ratio, focus, widths, quality, sizes = '100vw' }) => {
+    const files = variants(key, { ratio, focus, widths, quality })
     const largest = files.at(-1)
     return `<source${attrs({ media, srcset: srcset(files), sizes, width: largest.width, height: largest.height })}>`
   })
@@ -167,7 +175,7 @@ export function picture(key, { sources = [], ...fallback }) {
  * <link rel="preload"> tags for the picture img() or picture() draws with the
  * same options, so the browser starts on it before it has read the <body>.
  */
-export function preloadLinks(key, { sources = [], sizes = '100vw', ratio, focus, widths } = {}) {
+export function preloadLinks(key, { sources = [], sizes = '100vw', ratio, focus, widths, quality } = {}) {
   const link = (media, options, sizesValue) =>
     `<link${attrs({
       rel: 'preload',
@@ -187,7 +195,9 @@ export function preloadLinks(key, { sources = [], sizes = '100vw', ratio, focus,
       source.sizes ?? '100vw',
     ),
   )
-  links.push(link(sources.map((source) => not(source.media)).join(' and ') || undefined, { ratio, focus, widths }, sizes))
+  links.push(
+    link(sources.map((source) => not(source.media)).join(' and ') || undefined, { ratio, focus, widths, quality }, sizes),
+  )
   return links
 }
 
@@ -200,7 +210,7 @@ export async function writeImages(outDir) {
   let made = 0
   const worker = async () => {
     for (let next = todo.pop(); next; next = todo.pop()) {
-      const [name, { file, crop, width, height }] = next
+      const [name, { file, crop, width, height, quality }] = next
       const cached = path.join(cacheDir, name)
       if (!existsSync(cached)) {
         // Written under another name first, so a build that is stopped half-way leaves no broken file behind.
@@ -208,7 +218,7 @@ export async function writeImages(outDir) {
         await sharp(file)
           .extract(crop)
           .resize(width, height)
-          .webp({ quality: 76, effort: 5, smartSubsample: true })
+          .webp({ quality, effort: 5, smartSubsample: true })
           .toFile(partial)
         renameSync(partial, cached)
         made++
