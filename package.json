@@ -15,9 +15,12 @@
     "test:only": "playwright test"
   },
   "devDependencies": {
+    "@capsizecss/metrics": "^4.5.0",
+    "@capsizecss/unpack": "^4.0.1",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/cli": "^4.3.5",
     "sharp": "^0.35.6",
+    "subset-font": "^2.10.0",
     "tailwindcss": "^4.3.5"
   }
 }

@@ -1,19 +1,24 @@
 // Checks on the built site in dist/, served with its real response headers.
 // The list of pages is read from dist/, so a new page is covered the moment
 // the build writes it.
+//
+//   OUT_DIR     check that folder instead of dist (build it with the same OUT_DIR first)
+//   PORT        port of the test server (see playwright.config.mjs)
+//   SHOTS_DIR   also save a full-page picture of every page there, to review a design
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { expect, test } from '@playwright/test'
 
-const dist = path.join(process.cwd(), 'dist')
+const dist = path.join(process.cwd(), process.env.OUT_DIR || 'dist')
 const distFile = (file) => readFileSync(path.join(dist, file), 'utf8')
 
 /** URL paths of every page in dist/: "/", "/1/", "/1/services/", … */
 function pagePaths(dir = dist) {
   return readdirSync(dir).flatMap((name) => {
     const file = path.join(dir, name)
-    if (statSync(file).isDirectory()) return pagePaths(file)
+    // /_og/ holds the sharing pictures as pages (OG_CARDS=1): fixed-size cards, not pages of the site.
+    if (statSync(file).isDirectory()) return name === '_og' ? [] : pagePaths(file)
     if (name !== 'index.html') return []
     return [`/${path.relative(dist, dir).split(path.sep).join('/')}/`.replace('//', '/')]
   })
@@ -57,6 +62,12 @@ for (const pagePath of pages) {
 
       // No console message, failed request or policy violation, the Content-Security-Policy included.
       expect(problems).toEqual([])
+
+      if (process.env.SHOTS_DIR) {
+        await page.evaluate(() => window.scrollTo(0, 0))
+        const name = pagePath.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'index'
+        await page.screenshot({ path: path.join(process.env.SHOTS_DIR, `${name}-${viewport.name}.png`), fullPage: true })
+      }
     })
   }
 

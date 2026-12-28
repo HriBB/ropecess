@@ -60,6 +60,8 @@ export const ui = {
   closeMenu: L('Close menu', 'Zapri meni'),
   language: L('Language', 'Jezik'),
   languageNames: { en: 'English', sl: 'Slovenščina' },
+  /** Said of a language whose pages are not built yet. */
+  languagePending: L('Slovenian version in preparation', 'Slovenska različica je v pripravi'),
   home: L('Ropecess home', 'Ropecess, domov'),
   phone: L('Phone', 'Telefon'),
   email: L('Email', 'E-pošta'),
@@ -68,5 +70,21 @@ export const ui = {
   registrationNo: L('Registration no.', 'Matična št.'),
   requestQuote: L('Request a quote', 'Pošljite povpraševanje'),
   allServices: L('All services', 'Vse storitve'),
-  learnMore: L('Learn more', 'Več'),
+  /** Footer column headings. */
+  footerPages: L('Pages', 'Strani'),
+  footerContact: L('Contact', 'Kontakt'),
+  footerCompany: L('Company', 'Podjetje'),
+}
+
+/**
+ * The stand-in for a page the Template Preview does not show yet. The page's
+ * own name is its heading; this is the text under it.
+ */
+export const stub = {
+  eyebrow: L('In preparation'),
+  text: L(
+    'This page is built once a design is chosen. The template preview shows the homepage and the Services page.',
+  ),
+  home: L('Back to the homepage'),
+  services: L('View services'),
 }

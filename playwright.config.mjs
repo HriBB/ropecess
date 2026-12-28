@@ -5,6 +5,8 @@ const port = Number(process.env.PORT ?? 4311)
 
 export default defineConfig({
   testDir: 'tests',
+  // A folder per build folder, so two runs against different OUT_DIRs do not clear each other's results.
+  outputDir: `test-results/${process.env.OUT_DIR || 'dist'}`,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? 'github' : 'list',
