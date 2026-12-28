@@ -64,6 +64,7 @@ async function build() {
   const { document } = await import('./src/lib/document.mjs')
   const { fontFaces, writeFonts } = await import('./src/lib/fonts.mjs')
   const { LANGS, localPath, pick } = await import('./src/lib/html.mjs')
+  const { iconFiles, writeIcons } = await import('./src/lib/icons.mjs')
   const { loadPhotos, writeImages } = await import('./src/lib/images.mjs')
   const seo = await import('./src/lib/seo.mjs')
   const preview = await import('./src/preview/launcher.mjs')
@@ -111,6 +112,11 @@ async function build() {
   const fonts = new Map()
   for (const template of templates) fonts.set(template, await fontFaces(template.fonts))
   const styles = (template) => fonts.get(template).css + css.get(template.stylesheet)
+
+  // Each Template's browser-tab icon, and the Template Preview's own.
+  const icons = new Map()
+  for (const template of templates) icons.set(template, await iconFiles(template.id, template.icon))
+  const previewIcons = await iconFiles('preview', preview.icon)
 
   // The one script, under a name that changes with its content.
   const js = readFileSync(path.join(root, 'src/js/site.js'), 'utf8')
@@ -198,6 +204,7 @@ async function build() {
             scripts: [jsSrc],
             preload: [...fontPreloads, ...(rendered.preload ?? [])],
             themeColor: template.themeColor,
+            icons: icons.get(template),
             jsonLd: designed
               ? seo.structuredData(config, lang, {
                   page,
@@ -225,6 +232,7 @@ async function build() {
               page: { noindex: true },
               css: styles(template),
               preload: fontPreloads,
+              icons: icons.get(template),
               bodyClass: card.bodyClass,
               body: card.body,
             }),
@@ -245,6 +253,7 @@ async function build() {
         description,
         page: { noindex: true },
         css: css.get(preview.stylesheet),
+        icons: previewIcons,
         body,
       }),
     )
@@ -266,6 +275,7 @@ async function build() {
 
   const images = await writeImages(outDir)
   writeFonts(outDir)
+  writeIcons(outDir)
 
   const kB = (text) => `${(Buffer.byteLength(text) / 1024).toFixed(1)} kB`
   console.log(

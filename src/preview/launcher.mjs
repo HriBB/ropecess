@@ -6,6 +6,10 @@ import { esc } from '../lib/html.mjs'
 
 export const stylesheet = 'src/preview/styles.css'
 
+/** The tab icon of the Template Preview's own pages: four tiles, as on the switcher's "all templates" button. */
+export const icon =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" fill="#14171a"/><g fill="#fff"><rect x="11" y="11" width="11" height="11" rx="2"/><rect x="26" y="11" width="11" height="11" rx="2"/><rect x="11" y="26" width="11" height="11" rx="2"/><rect x="26" y="26" width="11" height="11" rx="2"/></g></svg>'
+
 /**
  *   mounts   [{ template, base, number }], see templates/index.mjs
  *   thumb    (template) => URL of a 1200 × 630 picture of its homepage, or undefined

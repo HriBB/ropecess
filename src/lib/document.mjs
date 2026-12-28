@@ -13,6 +13,7 @@ import { jsonLdTag, metaTags } from './seo.mjs'
  *   scripts       URLs of deferred scripts
  *   preload       <link rel="preload"> tags: the fonts above the fold and the largest picture
  *   themeColor    colour of the browser's own interface around the page
+ *   icons         { png, touch } from iconFiles() in icons.mjs
  *   jsonLd        structured data, or nothing
  *   bodyClass, body
  */
@@ -26,6 +27,7 @@ export function document({
   scripts = [],
   preload = [],
   themeColor,
+  icons,
   jsonLd,
   bodyClass,
   body,
@@ -44,7 +46,8 @@ export function document({
       ? [`<script defer data-domain="${site.analytics.domain}" src="${site.analytics.src}"></script>`]
       : []),
     ...metaTags({ lang, title, description, page }),
-    '<link rel="icon" href="/favicon.ico" sizes="32x32">',
+    `<link rel="icon" type="image/png" sizes="48x48" href="${esc(icons.png)}">`,
+    `<link rel="apple-touch-icon" href="${esc(icons.touch)}">`,
     ...(themeColor ? [`<meta name="theme-color" content="${esc(themeColor)}">`] : []),
     ...(jsonLd ? [jsonLdTag(jsonLd)] : []),
   ]

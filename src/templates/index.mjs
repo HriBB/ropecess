@@ -8,6 +8,7 @@
 //   summary      one sentence on its character, for the Template Preview
 //   stylesheet   path of its Tailwind entry file, from the repo root
 //   themeColor   colour of the browser's interface around the page
+//   icon         its browser-tab icon as one square SVG: see lib/icons.mjs
 //   fonts        the font faces it sets text in: see lib/fonts.mjs
 //   pages        { home, services, … }: (context) => { body, preload?, bodyClass? }
 //   stub         (context) => { body } for a page of PAGES the Template does not design yet

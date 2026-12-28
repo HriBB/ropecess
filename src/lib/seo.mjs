@@ -363,8 +363,8 @@ function contentSecurityPolicy(config, pages) {
 
 /**
  * The Netlify `_headers` file for the rendered `pages` (their inline styles
- * and scripts are hashed into the policy). Files under /img, /fonts and /js
- * carry a hash in their name, so browsers may keep them for a year.
+ * and scripts are hashed into the policy). Files under /img, /fonts, /icons
+ * and /js carry a hash in their name, so browsers may keep them for a year.
  */
 export function headersFile(config, pages) {
   const immutable = [['Cache-Control', 'public, max-age=31536000, immutable']]
@@ -384,6 +384,7 @@ export function headersFile(config, pages) {
     },
     { path: '/img/*', headers: immutable },
     { path: '/fonts/*', headers: immutable },
+    { path: '/icons/*', headers: immutable },
     { path: '/js/*', headers: immutable },
   ]
   return `${rules.map((rule) => [rule.path, ...rule.headers.map(([name, value]) => `  ${name}: ${value}`)].join('\n')).join('\n\n')}\n`
