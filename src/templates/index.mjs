@@ -25,7 +25,7 @@
 //   languages    [{ lang, name, current, href }] for the language switcher; href is null for a language not built yet
 
 /** In the order the Template Preview numbers them: /1/, /2/, /3/. */
-export const TEMPLATE_IDS = ['kontor']
+export const TEMPLATE_IDS = ['kontor', 'datum']
 
 /**
  * The Templates and where each is mounted: [{ template, base, number }].

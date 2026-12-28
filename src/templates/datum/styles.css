@@ -1,0 +1,1577 @@
+/* Template 2, "Datum": precise and technical. A ruled sheet in twelve columns,
+   near-black ink, and hi-vis yellow only as a mark or block behind ink text.
+
+   The font faces themselves are added by the build (see fonts in index.mjs);
+   each has a metric-matched "… fallback" face. */
+@import 'tailwindcss' source(none);
+@source './';
+
+@theme {
+  --font-sans: 'Barlow', 'Barlow fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono fallback', ui-monospace, Menlo, monospace;
+
+  --color-sheet: #f1f2f0;
+  --color-line: #c4c8ca;
+  --color-muted: #4a5055;
+  --color-ink: #0f1214;
+  --color-hivis: #e2f03a;
+}
+
+:root {
+  /* The page's side margin, and how many columns the sheet is ruled in. */
+  --gutter: 1rem;
+  --cols: 4;
+  /* The column lines, and rules drawn on the yellow block. */
+  --rule-faint: rgb(15 18 20 / 0.06);
+  --rule-on-hivis: rgb(15 18 20 / 0.3);
+}
+@media (min-width: 40rem) {
+  :root {
+    --gutter: 1.5rem;
+  }
+}
+@media (min-width: 48rem) {
+  :root {
+    --cols: 12;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --gutter: 2.5rem;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 1.5rem;
+  }
+  body {
+    background: var(--color-sheet);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  mark {
+    margin-inline: -0.1em;
+    padding-inline: 0.1em;
+    background: var(--color-hivis);
+    color: inherit;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-hivis);
+    color: var(--color-ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0s !important;
+    }
+  }
+}
+
+@layer components {
+  /* ── The sheet ─────────────────────────────────────────────────────────── */
+
+  .wrap {
+    width: min(100% - 2 * var(--gutter), 82.5rem);
+    margin-inline: auto;
+  }
+  /* The column lines run behind everything, from the top of the page to the
+     bottom. White and yellow blocks lie on top of them like sheets of paper. */
+  .page {
+    position: relative;
+    z-index: 0;
+  }
+  .page::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: min(100% - 2 * var(--gutter), 82.5rem);
+    margin-inline: auto;
+    background-image: linear-gradient(to right, var(--rule-faint) 1px, transparent 1px);
+    background-size: calc(100% / var(--cols)) 100%;
+    /* Hides the first line, which would touch the text at the left edge. */
+    clip-path: inset(0 0 0 1px);
+    pointer-events: none;
+  }
+  .sec {
+    padding-bottom: 3.5rem;
+  }
+  .sec-head {
+    border-top: 1px solid var(--color-ink);
+  }
+  .sec-head > .label {
+    min-height: 2.75rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  @media (min-width: 64rem) {
+    .sec {
+      padding-bottom: 5rem;
+    }
+  }
+
+  /* ── Type ──────────────────────────────────────────────────────────────── */
+
+  /* On phones the headline grows with the screen, so it breaks into the same
+     lines on every phone, in the web font and in its fallback alike. */
+  .h1 {
+    font-size: min((100vw - 2 * var(--gutter)) * 0.103, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.018em;
+  }
+  .h2 {
+    font-size: 1.875rem;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+  .h3 {
+    font-size: 1.375rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .h4 {
+    font-size: 1.1875rem;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+  }
+  .lead {
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+  .prose p + p {
+    margin-top: 1rem;
+  }
+  @media (min-width: 64rem) {
+    .h1 {
+      font-size: 3.5rem;
+      line-height: 1.03;
+    }
+    .h2 {
+      font-size: 2.5rem;
+    }
+    .h3 {
+      font-size: 1.625rem;
+    }
+    .lead {
+      font-size: 1.1875rem;
+    }
+    .prose {
+      font-size: 1.125rem;
+    }
+  }
+  @media (min-width: 80rem) {
+    .h1 {
+      font-size: 3.75rem;
+    }
+  }
+
+  /* Mono labels: small capitals, tracked. A label may start with a letter or
+     number in an ink chip, or with the yellow square. */
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .chip {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    height: 1.375rem;
+    padding-inline: 0.375rem;
+    background: var(--color-ink);
+    color: #fff;
+    letter-spacing: 0.04em;
+  }
+  .sq {
+    flex: none;
+    width: 0.8125rem;
+    height: 0.8125rem;
+    border: 1px solid var(--color-ink);
+    background: var(--color-hivis);
+  }
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: background-color 0.15s;
+  }
+  .link:hover {
+    background: var(--color-hivis);
+  }
+
+  /* ── Buttons ───────────────────────────────────────────────────────────── */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.375rem;
+    border: 1px solid var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    text-align: center;
+    text-transform: uppercase;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+  @media (min-width: 40rem) {
+    .btn {
+      white-space: nowrap;
+    }
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-paper {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .btn-ink:hover,
+  .btn-paper:hover {
+    background: var(--color-hivis);
+    color: var(--color-ink);
+  }
+  .btn-sm {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+  }
+  .btn svg,
+  .arrow,
+  .arrow-down {
+    flex: none;
+    transition: transform 0.15s;
+  }
+  a:hover > .arrow {
+    transform: translateX(3px);
+  }
+  a:hover > .arrow-down {
+    transform: translateY(3px);
+  }
+
+  /* ── Header ────────────────────────────────────────────────────────────── */
+
+  .skip {
+    position: absolute;
+    z-index: 10;
+    top: -6rem;
+    left: var(--gutter);
+    padding: 0.875rem 1.125rem;
+    background: var(--color-ink);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .skip:focus {
+    top: 0.75rem;
+  }
+  .hdr {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.75rem;
+    border-bottom: 1px solid var(--color-ink);
+  }
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .mark .sq {
+    width: 0.9375rem;
+    height: 0.9375rem;
+  }
+  .hdr > .btn {
+    align-self: center;
+  }
+  .hdr-nav {
+    display: none;
+  }
+  .hdr-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    font-family: var(--font-mono);
+    font-size: 0.78125rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  /* The rule under the header thickens under the link the pointer is on, and under the current page. */
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 3px;
+    background: var(--color-ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.15s;
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+  .nav-no {
+    margin-right: 0.5rem;
+    padding: 0.125rem 0.1875rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-weight: 400;
+  }
+  [aria-current='page'] > .nav-no {
+    background: var(--color-hivis);
+    color: var(--color-ink);
+  }
+  .lang,
+  .lang li {
+    display: flex;
+    flex: none;
+    align-items: center;
+  }
+  .lang {
+    font-family: var(--font-mono);
+    font-size: 0.78125rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .lang li + li::before {
+    content: '/';
+    margin-inline: 0.25rem;
+    color: var(--color-muted);
+    font-weight: 400;
+  }
+  .lang a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+  .lang a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+  .lang a[href]:hover {
+    background: var(--color-hivis);
+  }
+  .lang a[aria-disabled] {
+    color: var(--color-muted);
+    font-weight: 400;
+    cursor: default;
+  }
+  /* The metadata bar: the facts of the company in one line under the header. */
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 1rem;
+    min-height: 2.75rem;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .meta-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-ink);
+  }
+  .meta-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  @media (min-width: 40rem) {
+    .meta {
+      font-size: 0.75rem;
+    }
+  }
+  @media (min-width: 80rem) {
+    .hdr {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 0;
+      min-height: 4rem;
+    }
+    .hdr-mark {
+      grid-column: span 3;
+      border-right: 1px solid var(--color-line);
+      font-size: 1.3125rem;
+    }
+    .hdr-nav {
+      display: block;
+      grid-column: span 6;
+      padding-left: 1.25rem;
+    }
+    .hdr-nav ul {
+      display: flex;
+      gap: 1.25rem;
+      height: 100%;
+    }
+    .hdr-tools {
+      grid-column: span 3;
+      justify-content: flex-end;
+      gap: 1rem;
+    }
+    .hdr-tools .lang a {
+      min-width: 2.25rem;
+    }
+    .meta {
+      min-height: 2.375rem;
+    }
+    .meta-link {
+      min-height: 2.375rem;
+    }
+  }
+  @media (min-width: 87.5rem) {
+    .hdr-nav {
+      padding-left: 1.75rem;
+    }
+    .hdr-nav ul {
+      gap: 1.75rem;
+    }
+    .hdr-tools {
+      gap: 1.25rem;
+    }
+  }
+
+  /* The menu for narrow screens: a native popover that covers the screen. */
+  .menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--color-sheet);
+    color: var(--color-ink);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .menu::backdrop {
+    background: var(--color-sheet);
+  }
+  .menu-link {
+    display: flex;
+    align-items: center;
+    min-height: 4rem;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 1.625rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .menu-link .nav-no {
+    margin-right: 1rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .menu-link .arrow {
+    margin-left: auto;
+  }
+  .menu-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 1rem 2rem;
+  }
+  .contact-line {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+  .contact-line:hover {
+    background: var(--color-hivis);
+  }
+
+  /* ── Figures and spec tables ───────────────────────────────────────────── */
+
+  .fig-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--color-line);
+  }
+  .fig-cap {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.75rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .fig-cap > :last-child {
+    text-align: right;
+  }
+  .fig-no {
+    flex: none;
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+  /* For a narrow figure: the number above the caption instead of beside it. */
+  .fig-stack .fig-cap {
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+  .fig-stack .fig-cap > :last-child {
+    text-align: left;
+  }
+  /* A row of figures: the photos share one row of the grid and the captions
+     the next, so the photos end on one line however their captions wrap.
+     A "fill" figure takes the height of the row, whatever the shape of its photo. */
+  @media (min-width: 64rem) {
+    .fig-cap {
+      font-size: 0.71875rem;
+    }
+  }
+  @media (min-width: 48rem) {
+    .fig-row {
+      grid-template-rows: auto auto;
+      row-gap: 0.75rem;
+    }
+    .fig-row > .fig {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+    .fig-row .fig-cap {
+      margin-top: 0;
+    }
+    .fig-fill .fig-frame {
+      position: relative;
+      min-height: 14rem;
+    }
+    .fig-fill img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .spec {
+    border-top: 1px solid var(--color-ink);
+  }
+  .spec > div {
+    display: grid;
+    grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: baseline;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .spec dt {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .spec dd {
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  /* Rows whose first cell is itself a value: "IRATA", "Since 2020". */
+  .spec-values dt {
+    color: var(--color-ink);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: none;
+  }
+  /* Rows with long terms: on narrow screens the term sits above its value. */
+  .spec-stack > div {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.375rem;
+  }
+  /* Rows led by a country code, set large. */
+  .spec-codes > div {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    padding-block: 0.9375rem;
+  }
+  .spec-codes dt {
+    color: var(--color-ink);
+    font-size: 1.625rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .spec-codes dd {
+    font-size: 1.125rem;
+  }
+  .spec-tight > div {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    align-items: center;
+    padding-block: 0.25rem;
+  }
+  .spec-list li + li {
+    margin-top: 0.375rem;
+  }
+  /* A list of links: each a comfortable target for a finger. */
+  .spec-links li + li {
+    margin-top: 0;
+  }
+  .spec-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .spec-links a:hover {
+    background: none;
+  }
+  .spec-links a:hover span {
+    background: var(--color-hivis);
+  }
+  @media (min-width: 64rem) {
+    .spec-links {
+      margin-block: -0.25rem;
+    }
+    .spec-links a {
+      min-height: 2rem;
+    }
+  }
+  @media (min-width: 40rem) {
+    .spec > div {
+      grid-template-columns: 13.75rem minmax(0, 1fr);
+    }
+    .spec-tight > div {
+      grid-template-columns: 7rem minmax(0, 1fr);
+    }
+  }
+  /* Beside a text column on the Services page the table is narrow: the term sits above its value. */
+  @media (min-width: 64rem) {
+    .sheet .spec > div {
+      grid-template-columns: 10.5rem minmax(0, 1fr);
+    }
+  }
+
+  /* ── Homepage: hero ────────────────────────────────────────────────────── */
+
+  .hero {
+    display: grid;
+    padding-bottom: 3.5rem;
+  }
+  .hero-copy {
+    padding-block: 2.5rem;
+  }
+  .hero-spec {
+    margin-top: 2.5rem;
+  }
+  /* Tablets: the figure stands beside the text, the facts run under both. */
+  @media (min-width: 48rem) {
+    .hero {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .hero-copy {
+      grid-area: 1 / 1 / 2 / 8;
+      padding: 2.5rem 1.5rem 2.5rem 0;
+    }
+    .hero-spec {
+      grid-area: 2 / 1 / 3 / 13;
+      margin: 0;
+    }
+    .hero-fig {
+      grid-area: 1 / 8 / 2 / 13;
+      display: flex;
+      flex-direction: column;
+      padding: 1rem 0 1rem 1rem;
+      border-left: 1px solid var(--color-ink);
+    }
+    .hero-frame {
+      position: relative;
+      flex: 1;
+      min-height: 22rem;
+    }
+    .hero-frame img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 30%;
+    }
+  }
+  /* Desktops: the figure runs the whole height of the hero, the facts sit under the text. */
+  @media (min-width: 64rem) {
+    .hero {
+      grid-template-rows: auto 1fr;
+      padding-bottom: 0;
+    }
+    .hero-copy {
+      padding: 3.5rem 3.5rem 0 0;
+    }
+    .hero-spec {
+      grid-area: 2 / 1 / 3 / 8;
+      align-self: end;
+      margin: 3rem 3.5rem 1.375rem 0;
+    }
+    .hero-fig {
+      grid-area: 1 / 8 / 3 / 13;
+      padding: 1.375rem 0 1.375rem 1.375rem;
+    }
+    .hero-frame {
+      min-height: 30rem;
+    }
+  }
+
+  /* ── Homepage: the Services index ──────────────────────────────────────── */
+
+  .svc-head {
+    display: none;
+  }
+  .svc-list {
+    margin-top: 2rem;
+    border-top: 1px solid var(--color-ink);
+  }
+  .svc-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+    align-content: start;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  /* The whole row is the link; a white sheet slides under it on hover. */
+  .svc-row::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 -0.75rem;
+    background: #fff;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .svc-row:hover::before {
+    opacity: 1;
+  }
+  .svc-title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .svc-thumb {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  .svc-thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--color-line);
+  }
+  .svc-no {
+    grid-area: 1 / 2;
+    justify-self: start;
+    padding: 0.125rem 0.25rem;
+    margin-left: -0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    transition: background-color 0.15s;
+  }
+  .svc-row:hover .svc-no {
+    background: var(--color-hivis);
+  }
+  .svc-title {
+    grid-area: 2 / 2;
+    font-size: 1.3125rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .svc-sum {
+    grid-column: 1 / -1;
+    margin-top: 0.875rem;
+    color: var(--color-muted);
+    line-height: 1.5;
+  }
+  .svc-go {
+    display: none;
+  }
+  /* From tablets up the index is a table on the sheet's twelve columns:
+     No. 1, Photo 2, Service 4, Summary 5. */
+  @media (min-width: 48rem) {
+    .svc-head {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      margin-top: 2.5rem;
+      padding-block: 0.6875rem;
+      border-top: 1px solid var(--color-ink);
+      border-bottom: 1px solid var(--color-line);
+      color: var(--color-muted);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.3;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .svc-head > :nth-child(2) {
+      grid-column: span 2;
+    }
+    .svc-head > :nth-child(3) {
+      grid-column: span 4;
+    }
+    .svc-head > :nth-child(4) {
+      grid-column: span 5;
+    }
+    .svc-list {
+      margin-top: 0;
+      border-top: 0;
+    }
+    .svc-row {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 0;
+      align-items: center;
+      padding-block: 1.125rem;
+    }
+    .svc-no {
+      grid-area: 1 / 1;
+      font-size: 0.8125rem;
+    }
+    .svc-thumb {
+      grid-area: 1 / 2 / 2 / 4;
+      padding-right: 1rem;
+    }
+    .svc-title {
+      grid-area: 1 / 4 / 2 / 8;
+      padding-right: 1rem;
+    }
+    .svc-sum {
+      grid-area: 1 / 8 / 2 / 13;
+      margin-top: 0;
+      font-size: 1rem;
+    }
+  }
+  /* Desktops: No. 1, Photo 2, Service 3, Summary 5, and an arrow in the last column. */
+  @media (min-width: 64rem) {
+    .svc-head {
+      margin-top: 3rem;
+    }
+    .svc-head > :nth-child(3) {
+      grid-column: span 3;
+    }
+    .svc-head > :nth-child(4) {
+      grid-column: span 6;
+    }
+    .svc-thumb {
+      padding-right: 1.375rem;
+    }
+    .svc-title {
+      grid-area: 1 / 4 / 2 / 7;
+      padding-right: 1.5rem;
+      font-size: 1.625rem;
+    }
+    .svc-sum {
+      grid-area: 1 / 7 / 2 / 12;
+      padding-right: 1.5rem;
+      font-size: inherit;
+    }
+    .svc-go {
+      grid-area: 1 / 12;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .svc-row:hover .arrow {
+      transform: translateX(4px);
+    }
+  }
+  .also {
+    display: grid;
+    gap: 0.875rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--color-ink);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.2;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s;
+  }
+  .tag:hover {
+    border-color: var(--color-ink);
+    background: var(--color-hivis);
+  }
+  @media (min-width: 64rem) {
+    .also {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 0;
+    }
+    .also > .label {
+      grid-column: span 3;
+      align-self: start;
+      min-height: 2.75rem;
+    }
+    .tags {
+      grid-column: span 9;
+    }
+  }
+
+  /* ── Homepage: How We Work, a process line ─────────────────────────────── */
+
+  .steps {
+    display: grid;
+    margin-top: 2.5rem;
+  }
+  /* On narrow screens the line runs down the left; each step hangs from a node on it. */
+  .step {
+    position: relative;
+    padding: 0 0 2.75rem 1.5rem;
+    border-left: 2px solid var(--color-ink);
+  }
+  .step:last-child {
+    padding-bottom: 0;
+  }
+  .step::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -8px;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--color-ink);
+    background: var(--color-hivis);
+  }
+  /* The arrowhead where one step hands over to the next. */
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: 0.5rem;
+    left: -7px;
+    border-top: 9px solid var(--color-ink);
+    border-inline: 6px solid transparent;
+  }
+  .step-label {
+    margin-bottom: 1rem;
+    min-height: 14px;
+  }
+  /* From tablets up the line runs across, and the steps share their rows
+     (label, figure, name, text), so the names stand on one line. */
+  @media (min-width: 48rem) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(4, auto);
+      margin-top: 3.5rem;
+    }
+    .step,
+    .step:last-child {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      padding: 1.75rem 1.25rem 0 0;
+      border-top: 2px solid var(--color-ink);
+      border-left: 0;
+    }
+    .step::before {
+      top: -8px;
+      left: 0;
+    }
+    .step:not(:last-child)::after {
+      top: -7px;
+      right: 0.5rem;
+      bottom: auto;
+      left: auto;
+      border-block: 6px solid transparent;
+      border-left: 9px solid var(--color-ink);
+      border-right: 0;
+    }
+  }
+  /* On tablets a step is narrow: its figure's number goes above the caption. */
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .step .fig-cap {
+      flex-direction: column;
+      gap: 0.125rem;
+    }
+    .step .fig-cap > :last-child {
+      text-align: left;
+    }
+  }
+  @media (min-width: 64rem) {
+    .step,
+    .step:last-child {
+      padding-right: 2rem;
+    }
+  }
+
+  /* ── Homepage: the Professional Height Cleaning block ──────────────────── */
+
+  .spot {
+    display: grid;
+    row-gap: 2rem;
+    padding: 1.25rem;
+    border: 1px solid var(--color-ink);
+    background: var(--color-hivis);
+  }
+  .spot-figs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1rem;
+  }
+  .spot-figs > :first-child {
+    grid-column: 1 / -1;
+  }
+  .spot-rows {
+    border-top: 1px solid var(--color-ink);
+  }
+  .spot-rows li {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--rule-on-hivis);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .spot-rows span {
+    flex: none;
+    width: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+  }
+  .spot .fig-cap {
+    color: var(--color-ink);
+  }
+  .spot .btn-ink:hover {
+    background: #fff;
+  }
+  /* Text and rows side by side, then the figures: one wide under the text,
+     two tall under the rows. */
+  @media (min-width: 48rem) {
+    .spot {
+      --gap: 1.5rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--gap);
+      padding: var(--gap);
+    }
+    .spot-copy {
+      grid-area: 1 / 1;
+    }
+    .spot-cta {
+      grid-area: 2 / 1;
+    }
+    .spot-rows {
+      grid-area: 1 / 2 / 3 / 3;
+      align-self: end;
+    }
+    .spot-figs {
+      grid-column: 1 / -1;
+      grid-template-columns:
+        calc(50% - var(--gap) / 2) var(--gap) minmax(0, 1fr) calc(var(--gap) / 2)
+        minmax(0, 1fr);
+      gap: 0.75rem 0;
+    }
+    .spot-figs > :first-child {
+      grid-column: 1;
+    }
+    .spot-figs > :nth-child(2) {
+      grid-column: 3;
+    }
+    .spot-figs > :nth-child(3) {
+      grid-column: 5;
+    }
+  }
+  @media (min-width: 64rem) {
+    .spot {
+      --gap: 2.5rem;
+    }
+    .spot-cta {
+      margin-top: -0.5rem;
+    }
+  }
+
+  /* ── The quote band ────────────────────────────────────────────────────── */
+
+  .quote {
+    display: grid;
+    border: 1px solid var(--color-ink);
+    background: #fff;
+  }
+  .quote-copy {
+    padding: 1.5rem 1.25rem 2rem;
+  }
+  .quote-lines {
+    padding-inline: 1.25rem;
+    border-top: 1px solid var(--color-ink);
+  }
+  .quote-lines > div {
+    padding-block: 1.25rem;
+  }
+  .quote-lines > div + div {
+    border-top: 1px solid var(--color-line);
+  }
+  .quote-lines .label {
+    color: var(--color-muted);
+  }
+  .quote-phone,
+  .quote-mail {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-family: var(--font-mono);
+    transition: background-color 0.15s;
+  }
+  .quote-phone {
+    margin-top: 0.25rem;
+    font-size: clamp(1.625rem, 7.4vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+  .quote-mail {
+    font-size: 0.9375rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+  .quote-phone:hover,
+  .quote-mail:hover {
+    background: var(--color-hivis);
+  }
+  @media (min-width: 64rem) {
+    .quote {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .quote-copy {
+      grid-column: span 7;
+      padding: 2.5rem 3.5rem 2.75rem 2.5rem;
+    }
+    .quote-lines {
+      grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1.25rem 2.5rem;
+      border-top: 0;
+      border-left: 1px solid var(--color-ink);
+    }
+    .quote-mail {
+      font-size: 1.0625rem;
+    }
+  }
+
+  /* ── Footer: ruled into cells like the title block of a drawing ────────── */
+
+  .foot {
+    display: grid;
+    border-top: 1px solid var(--color-ink);
+  }
+  .foot-cell {
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .foot-cell .label {
+    color: var(--color-muted);
+  }
+  .foot-link {
+    display: inline-flex;
+    align-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+  .foot-link.font-mono {
+    font-size: 0.9375rem;
+  }
+  .foot-link:hover,
+  .foot-link[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+  .foot-ids {
+    margin-top: 1rem;
+  }
+  .foot-ids > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+  }
+  .foot-ids dt {
+    flex: none;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .foot-ids dd {
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+  }
+  .foot-base {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.5rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+  @media (min-width: 40rem) and (max-width: 63.99rem) {
+    .foot {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .foot-cell:nth-child(even) {
+      padding-left: 1.5rem;
+      border-left: 1px solid var(--color-line);
+    }
+    .foot-cell:nth-child(odd) {
+      padding-right: 1.5rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .foot {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      border-bottom: 1px solid var(--color-ink);
+    }
+    .foot-cell {
+      padding: 2rem 1.5rem 2.5rem 0;
+      border-bottom: 0;
+    }
+    .foot-cell + .foot-cell {
+      padding-left: 1.375rem;
+      border-left: 1px solid var(--color-line);
+    }
+    .foot-link {
+      min-height: 2rem;
+    }
+  }
+  @media (min-width: 80rem) {
+    .foot-ids dt {
+      width: 9.5rem;
+    }
+  }
+
+  /* ── Services page ─────────────────────────────────────────────────────── */
+
+  .idx {
+    margin-bottom: 3rem;
+  }
+  .idx-head,
+  .caps-head {
+    min-height: 2.75rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .idx-head {
+    border-top: 1px solid var(--color-ink);
+  }
+  .idx-link {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--color-line);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .idx-link .nav-no {
+    flex: none;
+    margin-right: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .idx-link .arrow-down {
+    margin-left: auto;
+    padding-left: 0.5rem;
+    box-sizing: content-box;
+    color: var(--color-muted);
+  }
+  .idx-link:hover .nav-no {
+    background: var(--color-hivis);
+    color: var(--color-ink);
+  }
+  .idx-note {
+    margin-top: 1.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .idx-note .label {
+    color: var(--color-muted);
+  }
+  @media (min-width: 64rem) {
+    .idx {
+      position: sticky;
+      top: 1.5rem;
+      margin-bottom: 0;
+    }
+  }
+
+  /* One Service: a sheet with its own bar, like a page of a method statement. */
+  .sheet {
+    padding-bottom: 3.5rem;
+    border-top: 1px solid var(--color-ink);
+  }
+  .sheet:last-child {
+    padding-bottom: 0;
+  }
+  .sheet-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.75rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .sheet-bar > span.label {
+    color: var(--color-muted);
+  }
+  .sheet-up {
+    justify-content: flex-end;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  /* The sheet or capability a link has just led to wears the yellow. */
+  .sheet:target .chip,
+  .cap:target .cap-no {
+    background: var(--color-hivis);
+    color: var(--color-ink);
+    box-shadow: 0 0 0 1px var(--color-ink);
+  }
+  .caps {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--color-ink);
+  }
+  .cap {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: center;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .cap-thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--color-line);
+  }
+  .cap-no {
+    display: inline-block;
+    margin-left: -0.25rem;
+    padding: 0.125rem 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+  }
+  .cap-text {
+    grid-column: 1 / -1;
+    margin-top: 0.875rem;
+    color: var(--color-muted);
+    line-height: 1.5;
+  }
+  /* From tablets up a capability is a table row: photo, name, text. */
+  @media (min-width: 48rem) {
+    .cap {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 0;
+      padding-block: 1.125rem;
+    }
+    .cap-thumb {
+      grid-column: span 3;
+      padding-right: 1.25rem;
+    }
+    .cap-title {
+      grid-column: span 4;
+      padding-right: 1.25rem;
+    }
+    .cap-text {
+      grid-column: span 5;
+      margin-top: 0;
+    }
+  }
+  /* Beside the index the sheet is nine columns wide. */
+  @media (min-width: 64rem) {
+    .sheet {
+      padding-bottom: 5rem;
+    }
+    .cap {
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+    }
+    .cap-thumb {
+      grid-column: span 2;
+      padding-right: 1.375rem;
+    }
+    .cap-title {
+      grid-column: span 3;
+      padding-right: 1.5rem;
+    }
+    .cap-text {
+      grid-column: span 4;
+    }
+  }
+
+  /* ── The stand-in page ─────────────────────────────────────────────────── */
+
+  .hatch {
+    height: 11rem;
+    border: 1px solid var(--color-ink);
+    background: repeating-linear-gradient(135deg, transparent 0 9px, var(--rule-on-hivis) 9px 10px);
+  }
+
+  /* ── The sharing picture, 1200 × 630 ───────────────────────────────────── */
+
+  .og {
+    display: grid;
+    grid-template-columns: 700px 500px;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background-color: var(--color-sheet);
+    background-image: linear-gradient(to right, var(--rule-faint) 1px, transparent 1px);
+    background-size: 100px 100%;
+  }
+  .og-copy {
+    display: flex;
+    flex-direction: column;
+    padding: 3rem 3rem 2.75rem 3.5rem;
+  }
+  .og-mark {
+    font-size: 1.625rem;
+  }
+  .og-mark .sq {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .og .label {
+    font-size: 0.9375rem;
+  }
+  .og-title {
+    margin-top: 1.5rem;
+    font-size: 3.75rem;
+    font-weight: 600;
+    line-height: 1.03;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+  .og-title-short {
+    font-size: 5rem;
+    line-height: 1;
+  }
+  .og-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-ink);
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .og-fig {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1.5rem 1.25rem;
+    border-left: 1px solid var(--color-ink);
+  }
+  .og-frame {
+    position: relative;
+    flex: 1;
+  }
+  .og-frame img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  .og .fig-cap {
+    font-size: 0.75rem;
+  }
+}
