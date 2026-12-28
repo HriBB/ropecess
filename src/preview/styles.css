@@ -1,0 +1,19 @@
+/* The Template Preview's own stylesheet: a plain tool page in the reader's
+   system font, deliberately without the character of any Template. */
+@import 'tailwindcss' source(none);
+@source './';
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-neutral-100);
+    color: var(--color-neutral-950);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-neutral-950);
+    outline-offset: 3px;
+  }
+}

@@ -1,9 +1,25 @@
 [build]
-  command = "react-router build"
-  publish = "build/client"
+  command = "pnpm build"
+  publish = "dist"
+
+# Response headers (cache, security, the noindex X-Robots-Tag) are generated
+# into dist/_headers by the build (src/lib/seo.mjs). dist/404.html is the page
+# Netlify serves, with status 404, at any path the site doesn't have.
 
 [build.environment]
-  NODE_VERSION = "22"
+  NODE_VERSION = "24"
+  PNPM_VERSION = "11.17.0"
 
-[dev]
-  command = "react-router dev"
+# Template Preview stage: nothing this branch builds may be indexed, in any
+# context, so PUBLIC_INDEXABLE is set nowhere and every response carries
+# "X-Robots-Tag: noindex". When the owner has picked a Template and the full
+# site is built, production becomes indexable by adding:
+#
+#   [context.production.environment]
+#     PUBLIC_INDEXABLE = "true"
+#
+# Deploy previews and branch deploys stay noindex either way.
+
+# Visits are counted on the real site only, never on a preview.
+[context.production.environment]
+  PUBLIC_ANALYTICS = "true"
