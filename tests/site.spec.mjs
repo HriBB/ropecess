@@ -64,7 +64,14 @@ for (const pagePath of pages) {
       expect(problems).toEqual([])
 
       if (process.env.SHOTS_DIR) {
-        await page.evaluate(() => window.scrollTo(0, 0))
+        // content-visibility: auto leaves what is far below the screen undrawn, in a picture of the whole page too.
+        await page.evaluate(() => {
+          for (const element of document.querySelectorAll('body *')) {
+            if (getComputedStyle(element).contentVisibility === 'auto') element.style.contentVisibility = 'visible'
+          }
+          // At once, even where the page scrolls smoothly: the picture is taken right after.
+          window.scrollTo({ top: 0, behavior: 'instant' })
+        })
         const name = pagePath.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'index'
         await page.screenshot({ path: path.join(process.env.SHOTS_DIR, `${name}-${viewport.name}.png`), fullPage: true })
       }

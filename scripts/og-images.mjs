@@ -42,7 +42,14 @@ await page.route(`${origin}/**`, (route) => {
 
 for (const card of cards) {
   await page.goto(`${origin}/_og/${card}/`)
-  await page.evaluate(() => document.fonts.ready)
+  // Every declared face is asked for by name: waiting on document.fonts.ready alone
+  // can return before the page has started on its web fonts, and the card would
+  // be photographed in the fallback font.
+  await page.evaluate(async () => {
+    await Promise.allSettled([...document.fonts].map((face) => face.load()))
+    await document.fonts.ready
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+  })
   await page.waitForFunction(() => [...document.images].every((image) => image.complete && image.naturalWidth > 0))
   const file = path.join(target, `${card}.jpg`)
   await sharp(await page.screenshot({ type: 'png' }))
