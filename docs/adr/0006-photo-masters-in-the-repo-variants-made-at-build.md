@@ -12,3 +12,4 @@
 
 - A build with an empty cache encodes every variant, which takes some seconds. The cache is `node_modules/.cache/ropecess-img`, which Netlify keeps between builds.
 - The originals (the owner's folder `files/`, not in git) are needed only to import a new photo or re-crop one: `scripts/import-photos.mjs`. Phone photos carry GPS coordinates; the import strips them, so originals must never be copied into the repo by hand.
+- A master is public the moment it is committed, whether a page uses it or not. So the check happens at import: no other company's name or logo (crane hire, lift rental), no festival stage artwork, nobody without a helmet. A name that can be cropped away is cropped in the import script.

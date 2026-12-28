@@ -97,7 +97,7 @@ export const services = [
       L('Steel and truss structures'),
       L('Work alongside cranes and lift platforms'),
     ],
-    photos: ['stage-arch-cranes', 'stage-technician', 'stage-cranes', 'stage-arch', 'stage-roof-truss'],
+    photos: ['stage-arch-cranes', 'stage-technician', 'stage-arch', 'stage-roof-truss', 'stage-truss-hi-vis'],
   },
   {
     id: 'professional-height-cleaning',
@@ -142,7 +142,7 @@ export const capabilities = [
     text: L(
       'Precise assembly of steel structures at height for industrial and commercial projects, including high-bay warehouse racking.',
     ),
-    photo: 'rack-section-lift',
+    photo: 'racking-pair',
   },
   {
     id: 'confined-space-rope-access',
@@ -165,7 +165,7 @@ export const capabilities = [
     service: 'rigging',
     title: L('Crane Rigging', 'Žerjavanje'),
     text: L('Slinging and guiding heavy materials and equipment for safe, efficient crane lifts.'),
-    photo: 'stage-arch-lift',
+    photo: 'rack-tower-crane',
   },
   {
     id: 'venue-rigging',

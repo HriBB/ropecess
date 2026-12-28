@@ -62,16 +62,11 @@ export const photos = {
     alt: L('Two technicians fixing a steel roof beam, a town in the background'),
     focus: [0.25, 0.55],
   },
-  'rack-section-lift': {
-    alt: L('Mobile crane lifting a racking section while a technician watches from the structure'),
-    focus: [0.6, 0.5],
-  },
   'steel-frame-crew': { alt: L('Crew working on the upper beams of a steel frame'), focus: [0.4, 0.5] },
   'steel-frame-technician': {
     alt: L('Technician with rope and tool bag on a steel frame above open fields'),
     focus: [0.38, 0.5],
   },
-  'crane-rack-assembly': { alt: L('Mobile crane beside a steel racking structure during assembly') },
   'lattice-tower': {
     alt: L('Technicians at work on a steel lattice tower against a blue sky'),
     focus: [0.45, 0.55],
@@ -105,9 +100,9 @@ export const photos = {
 
   // Stage building
   'stage-arch-cranes': {
-    alt: L('Steel arch roof of a large outdoor stage under construction, cranes and lifts working beneath'),
+    alt: L('Steel arch roof of a large outdoor stage under construction, boom lifts working beneath'),
+    focus: [0.55, 0.45],
   },
-  'stage-cranes': { alt: L('Mobile cranes and steel towers on a stage construction site under a blue sky') },
   'stage-arch': { alt: L('Arched steel roof structure of a large outdoor stage'), focus: [0.5, 0.6] },
   'stage-roof-truss': { alt: L('Roof trusses of a large stage with a boom lift working at the top') },
   'stage-technician': {
@@ -119,8 +114,6 @@ export const photos = {
     focus: [0.45, 0.62],
   },
   'stage-riggers-sky': { alt: L('Riggers climbing a black steel stage tower against the sky') },
-  'stage-arch-lift': { alt: L('Two cranes lifting an arched stage roof section into place') },
-  'stage-arch-wide': { alt: L('Underside of an arched stage roof with cranes and a boom lift') },
   'stage-truss-hi-vis': {
     alt: L('Technician in a high-visibility jacket seen through a black steel truss'),
     focus: [0.55, 0.4],
