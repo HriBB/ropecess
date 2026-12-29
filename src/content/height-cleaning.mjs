@@ -1,137 +1,190 @@
-// Professional Height Cleaning page: the old site's text in both languages,
-// carried over as it was. The page itself is built in the next phase, where
-// the English is tightened like the homepage and Services page were.
+// Professional Height Cleaning page: the Service the owner promotes on its
+// own. The old site's text, tightened; every statement comes from that text,
+// from the Service catalogue (content/services.mjs) or from the verified
+// facts (content/site.mjs). The only certificate named is IRATA.
+//
+// Window cleaning and industrial hydro-blasting are Specialist Capabilities of
+// this Service (see CONTEXT.md); on this page they are two of its four kinds
+// of work.
 import { L } from '../lib/html.mjs'
 
 export const heightCleaning = {
   meta: {
-    title: L('Professional Care at Any Height', 'Profesionalna skrb na vsaki višini'),
+    title: L(
+      'Professional Height Cleaning — Windows, Facades, Steel | Ropecess',
+      'Profesionalno čiščenje na višini — okna, fasade, jeklo | Ropecess',
+    ),
     description: L(
-      'At Ropecess, we go where others can’t. Whether your facility requires surgical precision on delicate glass or heavy-duty maintenance on steel structures, our team delivers high-quality solutions using the most efficient access methods available.',
-      'V Ropecess gremo tja, kamor drugi ne morejo. Najsi vaš objekt zahteva kirurško natančnost na nežnem steklu ali intenzivno vzdrževanje jeklenih konstrukcij, naša ekipa zagotavlja visokokakovostne rešitve z najučinkovitejšimi metodami dostopa.',
+      'Window cleaning, silicone repairs and waterproofing, facade and steel cleaning and industrial hydro-blasting at height. By rope access or lift platform, with IRATA-certified rope access technicians.',
+      'Čiščenje oken, silikonska popravila in hidroizolacija, čiščenje fasad in jekla ter industrijsko visokotlačno vodno čiščenje na višini. Z vrvnim dostopom ali dvižno ploščadjo, z vrvnimi tehniki s certifikatom IRATA.',
     ),
   },
+
   hero: {
-    title: [L('Professional Care', 'Profesionalna skrb'), L('at Any Height', 'na vsaki višini')],
+    eyebrow: L('Professional Height Cleaning', 'Profesionalno čiščenje na višini'),
+    title: L('Professional care at any height.', 'Profesionalna skrb na vsaki višini.'),
+    /** Where the headline breaks on the page and on its sharing picture: see lines() in pages/parts.mjs. */
+    titleLines: {
+      en: ['Professional care', 'at any height.'],
+      sl: ['Profesionalna skrb', 'na vsaki višini.'],
+    },
+    cardLines: {
+      en: ['Professional', 'care at any', 'height.'],
+      sl: ['Profesionalna', 'skrb na vsaki', 'višini.'],
+    },
     photo: 'height-cleaning-banner',
   },
-  intro: L(
-    'At Ropecess, we go where others can’t. Whether your facility requires surgical precision on delicate glass or heavy-duty maintenance on steel structures, our team delivers high-quality solutions using the most efficient access methods available.',
-    'V Ropecess gremo tja, kamor drugi ne morejo. Najsi vaš objekt zahteva kirurško natančnost na nežnem steklu ali intenzivno vzdrževanje jeklenih konstrukcij, naša ekipa zagotavlja visokokakovostne rešitve z najučinkovitejšimi metodami dostopa.',
-  ),
-  services: {
-    title: L('Our Services', 'Naše storitve'),
-    items: [
-      {
-        title: L('Professional Window Cleaning', 'Profesionalno čiščenje oken'),
-        text: L(
-          'Maintaining the clarity and professional appearance of your building is essential. We provide crystal-clear window cleaning for:',
-          'Ohranjanje jasnosti in profesionalnega videza vaše stavbe je ključno. Zagotavljamo kristalno čisto čiščenje oken za:',
-        ),
-        items: [
-          L('High-rise office buildings and residential complexes.', 'Visoke poslovne stavbe in stanovanjske komplekse.'),
-          L('Glass facades with complex architectural shapes.', 'Steklene fasade s kompleksnimi arhitekturnimi oblikami.'),
-          L('Hard-to-reach skylights and glass roofs.', 'Težko dostopna strešna okna in steklene strehe.'),
-        ],
-        photos: ['height-cleaning-00', 'height-cleaning-01', 'height-cleaning-02'],
-      },
-      {
-        title: L('Silicone Repairs & Waterproofing', 'Silikonska popravila in hidroizolacija'),
-        text: L(
-          'Weatherproofing is critical for the longevity of your structure. We specialize in the removal and professional re-application of silicone and joint sealants on:',
-          'Vremenska zaščita je ključna za dolgo življenjsko dobo vaše konstrukcije. Specializirani smo za odstranjevanje in profesionalno ponovno nanašanje silikonskih in dilatacijskih tesnilnih mas na:',
-        ),
-        items: [
-          {
-            label: L('Window Perimeters:', 'Obodi oken:'),
-            text: L(
-              'Ensuring a perfect seal between glass and frame.',
-              'Zagotavljanje popolnega tesnjenja med steklom in okvirjem.',
-            ),
-          },
-          {
-            label: L('Steel Panels & Cladding:', 'Jeklene plošče in obloge:'),
-            text: L(
-              'Preventing water ingress and protecting against corrosion in industrial environments.',
-              'Preprečevanje vdora vode in zaščita pred korozijo v industrijskih okoljih.',
-            ),
-          },
-        ],
-        photos: ['height-cleaning-03', 'height-cleaning-04', 'height-cleaning-05'],
-      },
-      {
-        title: L('Facade & Steel Surface Cleaning', 'Čiščenje fasad in jeklenih površin'),
-        text: L(
-          'Environmental pollutants, algae, and grime can damage your building’s exterior over time. Our cleaning services include:',
-          'Okoljski onesnaževalci, alge in umazanija lahko sčasoma poškodujejo zunanjo podobo vaše stavbe. Naše storitve čiščenja vključujejo:',
-        ),
-        items: [
-          L(
-            'High-pressure and chemical cleaning for various facade materials.',
-            'Visokotlačno in kemično čiščenje za različne fasadne materiale.',
-          ),
-          L(
-            'Degreasing and dust removal from industrial steel panels and structures.',
-            'Razmaščevanje in odstranjevanje prahu z industrijskih jeklenih plošč in konstrukcij.',
-          ),
-          L(
-            'Pre-inspection cleaning to identify structural wear.',
-            'Čiščenje pred pregledom za odkrivanje strukturne obrabe.',
-          ),
-        ],
-        photos: ['height-cleaning-06', 'height-cleaning-07', 'height-cleaning-08'],
-      },
-    ],
-  },
-  howWeWork: {
-    title: L('How We Work: The Right Tool for the Job', 'Kako delamo: pravo orodje za pravo delo'),
+
+  intro: {
+    title: L('We go where others can’t.', 'Gremo tja, kamor drugi ne morejo.'),
     text: L(
-      'Every project is unique, which is why we don’t rely on just one method. We analyze your site to provide the safest and most cost-effective access solution:',
-      'Vsak projekt je edinstven, zato se ne zanašamo le na eno metodo. Analiziramo vaše okolje, da zagotovimo najvarnejšo in stroškovno najučinkovitejšo rešitev dostopa:',
+      'Whether your facility needs precise work on delicate glass or heavy-duty maintenance on steel structures, our team delivers it with the most efficient access method available: rope access, a lift platform, or both.',
+      'Naj vaš objekt potrebuje natančno delo na občutljivem steklu ali zahtevno vzdrževanje jeklenih konstrukcij – opravimo ga z najučinkovitejšim načinom dostopa: z vrvnim dostopom, dvižno ploščadjo ali obojim.',
     ),
-    items: [
-      {
-        label: L('Rope Access (Industrial Climbing):', 'Vrvni dostop (industrijsko plezanje):'),
-        text: L(
-          'Our certified rope technicians can access tight spaces and extreme heights where scaffolding or lifts are impossible. This method minimizes disruption to your daily operations and requires zero ground space.',
-          'Naši certificirani vrvni tehniki lahko dostopajo do utesnjenih prostorov in ekstremnih višin, kjer so odri ali dvigala nemogoči. Ta metoda minimizira motnje vašega vsakodnevnega delovanja in ne zahteva prostora na tleh.',
-        ),
-      },
-      {
-        label: L('Lift Platforms (MEWPs):', 'Dvižne platforme (MEWP):'),
-        text: L(
-          'For projects where stability and heavy equipment are required, we utilize high-reach lift platforms (cherry pickers, scissor lifts) to ensure maximum efficiency and safety.',
-          'Za projekte, kjer sta potrebni stabilnost in težka oprema, uporabljamo visokodosežne dvižne platforme (košare, škarjaste dvigalke), da zagotovimo maksimalno učinkovitost in varnost.',
-        ),
-      },
-    ],
-    photos: ['height-cleaning-09', 'height-cleaning-10', 'height-cleaning-11'],
   },
-  whyChoose: {
-    title: L('Why Choose Ropecess?', 'Zakaj izbrati Ropecess?'),
+
+  /**
+   * The four kinds of work.
+   *   id       anchor on the page
+   *   items    what it covers: plain lines, or { label, text } where a line needs a word of explanation
+   *   photos   keys from content/photos.mjs
+   */
+  work: {
+    eyebrow: L('Scope of work', 'Obseg del'),
+    title: L('What we clean and maintain', 'Kaj čistimo in vzdržujemo'),
+    indexLabel: L('Kinds of work on this page', 'Vrste del na tej strani'),
     items: [
       {
-        label: L('Safety First:', 'Varnost na prvem mestu:'),
+        id: 'window-cleaning',
+        title: L('Window cleaning', 'Čiščenje oken'),
         text: L(
-          'All work is performed according to strict safety standards, with fully certified technicians and modern, inspected equipment.',
-          'Vsa dela se izvajajo v skladu s strogimi varnostnimi standardi, s popolnoma certificiranimi tehniki in sodobno, pregledano opremo.',
+          'Clean glass keeps a building looking clear and professional. We clean windows and glazing on:',
+          'Čisto steklo ohranja urejen in profesionalen videz stavbe. Okna in zasteklitve čistimo na objektih, kot so:',
+        ),
+        items: [
+          L('High-rise office buildings and residential complexes', 'Visoke poslovne stavbe in stanovanjski kompleksi'),
+          L('Glass facades with complex architectural shapes', 'Steklene fasade zahtevnih arhitekturnih oblik'),
+          L('Hard-to-reach skylights and glass roofs', 'Težko dostopna strešna okna in steklene strehe'),
+        ],
+        photos: ['height-cleaning-03', 'height-cleaning-13'],
+      },
+      {
+        id: 'silicone-repairs-and-waterproofing',
+        title: L('Silicone repairs and waterproofing', 'Silikonska popravila in hidroizolacija'),
+        text: L(
+          'Weatherproofing decides how long a structure lasts. We remove old silicone and joint sealants and re-apply them professionally on:',
+          'Od zaščite pred vremenom je odvisna življenjska doba konstrukcije. Dotrajane silikonske in dilatacijske tesnilne mase odstranimo in strokovno nanesemo na novo.',
+        ),
+        items: [
+          {
+            label: L('Window perimeters', 'Obodi oken'),
+            text: L('for a tight seal between glass and frame', 'za tesen stik med steklom in okvirjem'),
+          },
+          {
+            label: L('Steel panels and cladding', 'Jeklene plošče in obloge'),
+            text: L(
+              'to keep water out and protect against corrosion in industrial environments',
+              'da voda ne vdira in je jeklo v industrijskih okoljih zaščiteno pred korozijo',
+            ),
+          },
+        ],
+        photos: ['height-cleaning-12', 'height-cleaning-02'],
+      },
+      {
+        id: 'facade-and-steel-surface-cleaning',
+        title: L('Facade and steel surface cleaning', 'Čiščenje fasad in jeklenih površin'),
+        text: L(
+          'Pollution, algae and grime damage a building’s exterior over time. Our work includes:',
+          'Onesnaženje, alge in umazanija sčasoma poškodujejo zunanjost stavbe. Naše delo obsega:',
+        ),
+        items: [
+          L(
+            'High-pressure and chemical cleaning for different facade materials',
+            'Visokotlačno in kemično čiščenje različnih fasadnih materialov',
+          ),
+          L(
+            'Degreasing and dust removal on industrial steel panels and structures',
+            'Razmaščevanje in odstranjevanje prahu z industrijskih jeklenih plošč in konstrukcij',
+          ),
+          L(
+            'Cleaning before an inspection, so that structural wear can be seen',
+            'Čiščenje pred pregledom, da se pokaže obraba konstrukcije',
+          ),
+        ],
+        photos: ['height-cleaning-07', 'height-cleaning-06'],
+      },
+      {
+        id: 'industrial-hydro-blasting',
+        title: L('Industrial hydro-blasting', 'Industrijsko visokotlačno vodno čiščenje'),
+        text: L(
+          'High-pressure water blasting cleans and prepares steel structures and industrial surfaces at height.',
+          'Visokotlačni vodni curek očisti in pripravi jeklene konstrukcije in industrijske površine na višini.',
+        ),
+        more: L(
+          'We work from rope or from a lift platform, whichever the structure calls for.',
+          'Delamo z vrvi ali z dvižne ploščadi, kakor zahteva konstrukcija.',
+        ),
+        photos: ['hydro-blasting-mist', 'hydro-nozzle', 'headframe'],
+      },
+    ],
+  },
+
+  /** The two ways of reaching the work. This is the Access Plan of a cleaning project, not a Service. */
+  howWeWork: {
+    eyebrow: L('How we work', 'Kako delamo'),
+    title: L('The right tool for the job.', 'Pravo orodje za pravo delo.'),
+    text: L(
+      'Every project is different, so we do not rely on one method. We analyse your site and choose the safest and most cost-effective way to reach the work.',
+      'Vsak projekt je drugačen, zato se ne zanašamo na eno samo metodo. Objekt analiziramo in izberemo najvarnejši in stroškovno najučinkovitejši način dostopa.',
+    ),
+    methods: [
+      {
+        label: L('Industrial climbing', 'Industrijsko plezanje'),
+        title: L('Rope access', 'Vrvni dostop'),
+        text: L(
+          'Our IRATA-certified rope access technicians reach tight spaces and extreme heights where scaffolding and lifts are not an option. Rope access keeps disruption to your daily operations low and needs no ground space.',
+          'Naši vrvni tehniki s certifikatom IRATA pridejo v utesnjene prostore in na ekstremne višine, kjer odrov in dvižnih ploščadi ni mogoče uporabiti. Vrvni dostop le malo moti vaše vsakodnevno delo in ne potrebuje prostora na tleh.',
+        ),
+        photo: 'height-cleaning-05',
+      },
+      {
+        label: L('MEWPs', 'MEWP'),
+        title: L('Lift platforms', 'Dvižne ploščadi'),
+        text: L(
+          'Where a project calls for stability and heavy equipment, we work from high-reach lift platforms such as cherry pickers and scissor lifts, efficiently and safely.',
+          'Kjer projekt zahteva stabilnost in težko opremo, delamo z visokodosežnih dvižnih ploščadi, kot so dvižne košare in škarjaste ploščadi – učinkovito in varno.',
+        ),
+        photo: 'hydro-blasting',
+      },
+    ],
+  },
+
+  whyChoose: {
+    eyebrow: L('Why Ropecess', 'Zakaj Ropecess'),
+    /** The three reasons below, a word each. */
+    title: L('Safe. Efficient. Versatile.', 'Varno. Učinkovito. Vsestransko.'),
+    items: [
+      {
+        title: L('Safety first', 'Varnost na prvem mestu'),
+        text: L(
+          'All work follows strict safety standards, with IRATA-certified rope access technicians and modern, inspected equipment.',
+          'Vsa dela potekajo po strogih varnostnih standardih, z vrvnimi tehniki s certifikatom IRATA in sodobno, pregledano opremo.',
         ),
       },
       {
-        label: L('Efficiency:', 'Učinkovitost:'),
+        title: L('Efficiency', 'Učinkovitost'),
         text: L(
-          'By combining rope techniques and mechanical lifts, we reduce setup times and project costs.',
-          'S kombinacijo vrvnih tehnik in mehanskih dvigal zmanjšamo čas postavitve in stroške projekta.',
+          'By combining rope techniques and lift platforms we cut setup time and project cost.',
+          'S kombinacijo vrvnih tehnik in dvižnih ploščadi skrajšamo postavitev in znižamo stroške projekta.',
         ),
       },
       {
-        label: L('Versatility:', 'Vsestranskost:'),
+        title: L('Versatility', 'Vsestranskost'),
         text: L(
-          'From delicate glass to industrial steel, we have the expertise to handle various surfaces and environments.',
-          'Od nežnega stekla do industrijskega jekla imamo strokovno znanje za obdelavo različnih površin in okolij.',
+          'From delicate glass to industrial steel, we have the expertise for a wide range of surfaces and environments.',
+          'Od občutljivega stekla do industrijskega jekla: obvladamo različne površine in okolja.',
         ),
       },
     ],
-    photos: ['height-cleaning-12', 'height-cleaning-13', 'height-cleaning-14'],
   },
 }

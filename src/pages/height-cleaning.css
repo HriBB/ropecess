@@ -1,0 +1,184 @@
+/* The Professional Height Cleaning page: its kinds of work as text beside a
+   pair of upright photos, hydro-blasting as a band of three photos, and the
+   two ways of reaching the work side by side. */
+@import './base.css';
+@source './height-cleaning.mjs';
+
+@layer components {
+  /* The sentence under the hero. On phones it follows the page's headline
+     closely, so it is set a size smaller there. */
+  .claim {
+    font-size: clamp(2rem, 8.2vw, 3.25rem);
+  }
+  @media (min-width: 64rem) {
+    .claim {
+      font-size: clamp(2.5rem, 7.6vw, 5rem);
+    }
+  }
+
+  /* The number of a kind of work, drawn in outline. */
+  .work-no {
+    display: block;
+    font-size: 4.5rem;
+    line-height: 0.78;
+    letter-spacing: 0.01em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-chalk);
+  }
+
+  /* ── A kind of work: text, then two upright photos, the second hung lower ── */
+  .work {
+    display: grid;
+    gap: 2.75rem;
+    padding-block: 3.5rem;
+    border-top: 1px solid var(--color-steel);
+    scroll-margin-top: 1.5rem;
+  }
+  .work-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: var(--seam);
+  }
+  .work-photos > div + div {
+    margin-top: 2.5rem;
+  }
+  .work-photos img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (min-width: 64rem) {
+    .work-no {
+      font-size: 6.5rem;
+    }
+    .work {
+      grid-template-columns: 5fr 6fr;
+      align-items: center;
+      column-gap: clamp(3rem, 7vw, 7.5rem);
+      padding-block: 6rem;
+    }
+    /* Every other one is mirrored: the photos on the left. The text stays
+       first in the page's order. */
+    .work-flip {
+      grid-template-columns: 6fr 5fr;
+    }
+    .work-flip .work-copy {
+      order: 2;
+    }
+    .work-photos > div + div {
+      margin-top: 5.5rem;
+    }
+  }
+
+  /* ── Hydro-blasting: a band of its own, closed by three photos of one height ──
+     The photos' shapes are 3/2, 1/1 and 3/4, so columns of 6 : 4 : 3 give
+     them the same height. Phones set the first across and the other two
+     beneath it, 4 : 3. */
+  .hydro {
+    padding-block: 4.5rem 0;
+    background: var(--color-raised);
+    scroll-margin-top: 1.5rem;
+  }
+  .trio {
+    display: grid;
+    grid-template-columns: 4fr 3fr;
+    gap: var(--seam);
+    max-width: 110rem;
+    margin-inline: auto;
+  }
+  .trio > div {
+    position: relative;
+  }
+  .trio > :nth-child(1) {
+    grid-column: 1 / -1;
+    aspect-ratio: 3 / 2;
+  }
+  .trio > :nth-child(2) {
+    aspect-ratio: 1;
+  }
+  .trio > :nth-child(3) {
+    aspect-ratio: 3 / 4;
+  }
+  .trio img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (min-width: 48rem) {
+    .hydro {
+      padding-bottom: var(--gutter);
+    }
+    .trio {
+      padding-inline: var(--gutter);
+    }
+  }
+  @media (min-width: 64rem) {
+    .hydro {
+      padding-top: 7rem;
+    }
+    .trio {
+      grid-template-columns: 6fr 4fr 3fr;
+    }
+    .trio > :nth-child(1) {
+      grid-column: auto;
+    }
+  }
+
+  /* ── The two ways of reaching the work ──────────────────────────────── */
+  .methods {
+    display: grid;
+    gap: var(--seam);
+  }
+  .method {
+    background: var(--color-raised);
+  }
+  .method-photo {
+    position: relative;
+    aspect-ratio: 16 / 15;
+  }
+  .method-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .method-copy {
+    padding: 1.75rem 1.25rem 2.25rem;
+  }
+  @media (min-width: 48rem) {
+    .methods {
+      grid-template-columns: 1fr 1fr;
+    }
+    .method-copy {
+      padding: 2.25rem 2rem 2.75rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .method-copy {
+      padding: 2.75rem 3rem 3.5rem;
+    }
+  }
+
+  /* ── Three reasons, each under an orange rule ───────────────────────────
+     One under another, beside the headline on wide screens; tablets, which
+     set the headline above them, have room for three across. */
+  .reasons {
+    display: grid;
+    align-content: start;
+    gap: 2.5rem;
+  }
+  .reason {
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--color-signal);
+  }
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .reasons {
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 2rem;
+    }
+  }
+}
