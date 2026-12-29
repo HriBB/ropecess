@@ -6,8 +6,9 @@
 
 @layer components {
   /* ── Hero ───────────────────────────────────────────────────────────────
-     Phones: the photo fills the top of the screen and fades into graphite,
-     and the headline starts on that fade. Wide screens: the photo is the
+     Phones and tablets: the photo takes most of the screen's height. Two
+     short fades of a set height lie over it, one under the header and one
+     at its foot, where the headline starts. Wide screens: the photo is the
      right half, top to bottom, and the headline runs into it. */
   .hero {
     position: relative;
@@ -16,7 +17,7 @@
   .hero-photo {
     position: relative;
     z-index: -1;
-    height: min(90vw, 34rem);
+    height: max(16rem, min(118vw, 58svh));
   }
   .hero-photo picture {
     display: block;
@@ -33,11 +34,11 @@
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(to bottom, rgb(16 18 20 / 0.8) 0, rgb(16 18 20 / 0) 28%),
-      linear-gradient(to top, #101214 0, rgb(16 18 20 / 0.93) 20%, rgb(16 18 20 / 0) 56%);
+      linear-gradient(to bottom, rgb(16 18 20 / 0.74) 0, rgb(16 18 20 / 0) 7rem),
+      linear-gradient(to top, #101214 0, rgb(16 18 20 / 0.82) 2.25rem, rgb(16 18 20 / 0) 8rem);
   }
   .hero-copy {
-    margin-top: -3.75rem;
+    margin-top: -2.75rem;
     padding-bottom: 3.5rem;
   }
   @media (min-width: 64rem) {

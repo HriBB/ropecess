@@ -13,7 +13,7 @@ import { button, heroPhoto, icon, pageHero, pageHeroPreload, photo, sentences, t
  * hangs at the right edge, so every crop is taken from that side, and high
  * enough for him to clear the fade the headline stands on.
  */
-const HERO = heroPhoto(heightCleaning.hero.photo, { phone: [0.8, 0.5], tablet: [0.6, 0.36], wide: [0.5, 0.36] })
+const HERO = heroPhoto(heightCleaning.hero.photo, { phone: [0.8, 0.5], tablet: [0.8, 0.5], wide: [0.5, 0.46] })
 
 /** Where a photo's crop differs from the catalogue's focus point: [x, y]. */
 const FOCUS = {

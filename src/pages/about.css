@@ -9,16 +9,6 @@
   .phero-photo img {
     object-position: 12% 50%;
   }
-  /* On wide screens the lower of the two technicians lies under the headline.
-     The fade is solid a little higher here than elsewhere, so that his helmet
-     does not show through it as a smudge. */
-  @media (min-width: 64rem) {
-    .phero-photo::after {
-      background:
-        linear-gradient(to bottom, rgb(16 18 20 / 0.9) 0, rgb(16 18 20 / 0) 32%),
-        linear-gradient(to top, #101214 0, #101214 24%, rgb(16 18 20 / 0.93) 30%, rgb(16 18 20 / 0) 66%);
-    }
-  }
 
   /* ── The story ──────────────────────────────────────────────────────────
      Narrow screens: the photo as a band from edge to edge, then the

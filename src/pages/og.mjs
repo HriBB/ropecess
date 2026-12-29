@@ -6,9 +6,8 @@
 //   title    the headline, an L() pair
 //   breaks   where it breaks, per language: see lines() in parts.mjs. A card is
 //            660 px wide for text: at 90 px a line holds about 17 letters, at 116 px about 13
-//   size     'og-title-short' for a headline of few words, set larger (116 px), or
-//            'og-title-long' for one of five lines, set smaller (76 px). A language
-//            whose headline needs another size than the others: { sl: 'og-title-long' }
+//   size     'og-title-short' for a headline of few words, set larger (116 px). A
+//            language whose headline needs it where the others do not: { en: 'og-title-short' }
 //   photo    { key, ratio, focus? }: the photo on the right, 540 px wide
 import { home } from '../content/home.mjs'
 import { lines, mark, photo, t, wordmarkSymbol } from './parts.mjs'

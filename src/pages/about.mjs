@@ -12,13 +12,12 @@ import { PHONE, heroPhoto, icon, pageHero, pageHeroPreload, photo, photoSet, t }
 
 /**
  * The opening photo: two technicians on a roof beam, a town behind them. They
- * are at its left edge, one above the other, further apart than the clear
- * band between the header's scrim and the fade the headline stands on. Phones
- * and tablets show both; the wide crop sets the upper one in that band and
- * lets the lower one go under the headline, so no face is half faded.
+ * are at its left edge, one above the other, so the upright crops are taken
+ * from that side, and every crop from the middle of the photo's height: that
+ * sets both between the header's scrim and the fade the headline starts on.
  * (about.css keeps the left edge in view where the screen crops the sides.)
  */
-const HERO = heroPhoto(about.hero.photo, { phone: [0.2, 0.5], tablet: [0.5, 0.5], wide: [0.5, 0.4] })
+const HERO = heroPhoto(about.hero.photo, { phone: [0.36, 0.5], tablet: [0.48, 0.5], wide: [0.5, 0.5] })
 
 const LOCALES = { en: 'en-GB', sl: 'sl-SI' }
 

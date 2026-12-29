@@ -7,10 +7,11 @@ import { quoteBand, shell } from './layout.mjs'
 import { PHONE, button, heroPhoto, icon, pageHero, pageHeroPreload, photo, photoSet, t } from './parts.mjs'
 
 /**
- * The page's opening photo: the crew on a steel frame. Wider screens crop
- * lower, so the crew stands above the fade the headline sits on.
+ * The page's opening photo: the crew on a steel frame. The wide crop is taken
+ * a little below the middle, so the crew stands clear of the header and of
+ * the fade the headline starts on.
  */
-const HERO = heroPhoto('steel-frame-crew', { phone: [0.4, 0.45], tablet: [0.5, 0.58], wide: [0.5, 0.62] })
+const HERO = heroPhoto('steel-frame-crew', { phone: [0.4, 0.45], tablet: [0.5, 0.5], wide: [0.5, 0.54] })
 
 /**
  * How each chapter is illustrated.

@@ -12,19 +12,19 @@ import { PHONE, button, icon, lines, photo, photoPreload, photoSet, sentences, t
 const HERO = {
   key: 'arena-rigger',
   options: {
-    // Phones: the photo fills the top of the screen. Much of it lies under the
-    // header's scrim and the fade the headline starts on, so a file as sharp as
-    // the screen would only cost time: PHONE asks for a little less.
-    ratio: '5/4',
-    focus: [0.42, 0.36],
+    // Phones: the photo stands upright and takes most of the screen's height
+    // (see .hero-photo in home.css). PHONE asks for a file a little less sharp
+    // than the screen, so the first screen arrives sooner.
+    ratio: '5/6',
+    focus: [0.5, 0.48],
     widths: [480, 640, 750],
     sizes: PHONE,
     quality: 66,
     sources: [
       // Wide screens: it fills the right half, top to bottom.
       { media: '(min-width: 64rem)', ratio: '3/4', widths: [640, 960, 1280, 1500], sizes: '50vw' },
-      // Tablets: full width again, and at their sharpness.
-      { media: '(min-width: 40rem)', ratio: '7/5', focus: [0.42, 0.36], widths: [960, 1280, 1500], sizes: '100vw' },
+      // Tablets: full width again, a little wider than tall, and at their sharpness.
+      { media: '(min-width: 40rem)', ratio: '5/4', focus: [0.5, 0.42], widths: [960, 1280, 1500], sizes: '100vw' },
     ],
   },
 }
@@ -228,9 +228,8 @@ export default {
   stylesheet: 'src/pages/home.css',
   card: {
     title: home.hero.title,
-    breaks: home.hero.titleLines,
-    // The Slovenian headline runs to five lines.
-    size: { sl: 'og-title-long' },
+    breaks: home.hero.cardLines,
+    size: 'og-title-short',
     photo: { key: 'arena-rigger', ratio: '5/6' },
   },
   render(context) {

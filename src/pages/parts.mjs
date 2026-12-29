@@ -70,10 +70,15 @@ export const mark = (cls = 'h-[1.0625rem]') =>
  *   breaks   { en: ['First line', 'second line'], sl: […] }
  */
 export function lines(title, lang, breaks) {
-  const headline = pick(title, lang)
-  const set = breaks?.[lang]
-  if (!set || set.join(' ') !== headline) return esc(headline)
+  const set = setLines(title, lang, breaks)
+  if (!set) return esc(pick(title, lang))
   return set.map((line) => `<span class="block">${esc(line)}</span>`).join(' ')
+}
+
+/** The lines a headline is set in, or nothing when no breaks are given or they do not join back into its text. */
+function setLines(title, lang, breaks) {
+  const set = breaks?.[lang]
+  return set && set.join(' ') === pick(title, lang) ? set : undefined
 }
 
 /** A headline of two or more sentences, a sentence to a line. */
@@ -88,10 +93,12 @@ export const button = (href, label, kind = 'signal', { arrow = false, cls = '' }
   `<a${attrs({ href, class: `btn btn-${kind} ${cls}`.trim() })}>${esc(label)}${arrow ? icon.arrow() : ''}</a>`
 
 /**
- * The photo an inner page opens with, in its three crops: square on phones,
- * 16/9 on tablets, 21/9 on wide screens. Give each crop the point it must
- * keep in view where the catalogue's own focus point does not suit it: the
- * lower part of the photo lies under the fade the headline stands on.
+ * The photo an inner page opens with, in its three crops: upright (5/6) on
+ * phones, 5/4 on tablets, 21/9 on wide screens. These are the shapes the
+ * photo's box has there (see .phero-photo in base.css), so little of a crop
+ * is cut away again. Give each crop the point it must keep in view where the
+ * catalogue's own focus point does not suit it: the foot of the photo lies
+ * under the fade the headline starts on.
  * Hand the result to pageHero() and to pageHeroPreload().
  */
 export function heroPhoto(key, { phone, tablet, wide } = {}) {
@@ -99,35 +106,38 @@ export function heroPhoto(key, { phone, tablet, wide } = {}) {
   return {
     key,
     options: {
-      ratio: '1/1',
+      ratio: '5/6',
       ...at(phone),
-      // Phones: the headline's fade lies over the photo, so PHONE asks for a lighter file.
       widths: [480, 640, 750],
       sizes: PHONE,
       sources: [
         { media: '(min-width: 64rem)', ratio: '21/9', ...at(wide), widths: [1280, 1600, 2000], sizes: '100vw' },
-        { media: '(min-width: 40rem)', ratio: '16/9', ...at(tablet ?? wide), widths: [800, 1200, 1600], sizes: '100vw' },
+        { media: '(min-width: 40rem)', ratio: '5/4', ...at(tablet ?? phone), widths: [800, 1200, 1600], sizes: '100vw' },
       ],
     },
   }
 }
 
 /**
- * The opening of an inner page: its photo as wide as the screen, fading into
- * graphite, with the eyebrow and the headline standing on that fade.
+ * The opening of an inner page: its photo as wide as the screen and most of
+ * its height, with the eyebrow and the headline starting on the photo's foot.
+ * On wide screens the headline is sized so that it ends on the first screen,
+ * which takes the number of its lines: one where no breaks are given.
  *   photo     from heroPhoto()
  *   eyebrow   L() pair
  *   title     L() pair
  *   breaks    where the headline breaks, per language: see lines()
- *   size      the headline's size class (default 'd-hero-short': its longest line may be 8em wide)
+ *   size      the headline's size class on phones and tablets (default
+ *             'd-hero-short': its longest line may be 8em wide)
  *   after     HTML that follows the headline, e.g. a button
  */
 export function pageHero(lang, { photo: shot, eyebrow, title, breaks, size = 'd-hero-short', after = '' }) {
+  const count = setLines(title, lang, breaks)?.length ?? 1
   return `<section class="phero" aria-labelledby="page-title">
   <div class="phero-photo">${photoSet(shot.key, lang, { ...shot.options, eager: true })}</div>
   <div class="phero-copy wrap">
     <p class="eyebrow">${t(eyebrow, lang)}</p>
-    <h1 id="page-title" class="display ${size} mt-4">${lines(title, lang, breaks)}</h1>${after}
+    <h1 id="page-title" class="display ${size} lines-${count} mt-4">${lines(title, lang, breaks)}</h1>${after}
   </div>
 </section>`
 }

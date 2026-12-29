@@ -104,15 +104,16 @@
     text-transform: uppercase;
     text-wrap: balance;
   }
-  /* The homepage headline: set lines, the longest 7.5em wide. */
+  /* The homepage headline: two set lines, the longer 7em wide. */
   .d-hero {
-    font-size: clamp(2.125rem, 11.2vw, 5.5rem);
+    font-size: clamp(2.5rem, 12.6vw, 6.25rem);
   }
-  /* A headline whose longest line is 8em wide. */
+  /* The headline of an inner page on phones and tablets; wide screens size
+     it by the screen's height (see .phero h1). Its longest line is 8em wide. */
   .d-hero-short {
     font-size: clamp(2.125rem, 10.4vw, 6rem);
   }
-  /* A page name of one or two words. */
+  /* The same for a page name of one or two words. */
   .d-name {
     font-size: clamp(2.75rem, 13.4vw, 6rem);
   }
@@ -140,11 +141,7 @@
   }
   @media (min-width: 64rem) {
     .d-hero {
-      font-size: clamp(4rem, 6.8vw, 7.75rem);
-    }
-    .d-hero-short,
-    .d-name {
-      font-size: clamp(5rem, 9vw, 10rem);
+      font-size: clamp(4.5rem, 7.9vw, 9.25rem);
     }
     .d-fact {
       font-size: 2.125rem;
@@ -453,8 +450,10 @@
   }
 
   /* ── The opening photo of an inner page ─────────────────────────────────
-     It spans the screen and fades into graphite; the headline starts on
-     that fade. See pageHero() in parts.mjs. */
+     It spans the screen and takes most of its height. Two short fades of a
+     set height lie over it: one under the header, one at its foot, where
+     the headline starts. Everything between them is the photo as it was
+     taken. See pageHero() in parts.mjs. */
   .phero {
     position: relative;
     isolation: isolate;
@@ -462,7 +461,7 @@
   .phero-photo {
     position: relative;
     z-index: -1;
-    height: min(106vw, 36rem);
+    height: max(16rem, min(120vw, 60svh));
   }
   .phero-photo picture {
     display: block;
@@ -478,18 +477,42 @@
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(to bottom, rgb(16 18 20 / 0.9) 0, rgb(16 18 20 / 0) 32%),
-      linear-gradient(to top, #101214 0, rgb(16 18 20 / 0.93) 28%, rgb(16 18 20 / 0) 66%);
+      linear-gradient(to bottom, rgb(16 18 20 / 0.74) 0, rgb(16 18 20 / 0) 7rem),
+      linear-gradient(to top, #101214 0, rgb(16 18 20 / 0.82) 2.25rem, rgb(16 18 20 / 0) 8rem);
   }
   .phero-copy {
-    margin-top: -6.25rem;
+    margin-top: -2.75rem;
+  }
+  /* How many lines the headline is set in: pageHero() says so. */
+  .lines-1 {
+    --lines: 1;
+  }
+  .lines-2 {
+    --lines: 2;
+  }
+  .lines-3 {
+    --lines: 3;
+  }
+  .lines-4 {
+    --lines: 4;
   }
   @media (min-width: 64rem) {
     .phero-photo {
-      height: clamp(34rem, 76svh, 48rem);
+      height: clamp(28rem, 70svh, 54rem);
+    }
+    .phero-photo::after {
+      background:
+        linear-gradient(to bottom, rgb(16 18 20 / 0.8) 0, rgb(16 18 20 / 0) 9rem),
+        linear-gradient(to top, #101214 0, rgb(16 18 20 / 0.86) 4rem, rgb(16 18 20 / 0) 13rem);
     }
     .phero-copy {
-      margin-top: -12.5rem;
+      margin-top: -5.5rem;
+    }
+    /* The headline ends on the first screen. The photo takes 70% of the
+       screen's height, so the lines share what is left: as large as the
+       width allows (9vw) on a tall screen, smaller on a low one. */
+    .phero h1 {
+      font-size: clamp(3.5rem, min(9vw, calc((30svh + 1.15rem) / 0.96 / var(--lines, 2))), 10rem);
     }
   }
 }

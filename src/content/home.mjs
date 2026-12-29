@@ -16,15 +16,18 @@ export const home = {
   },
 
   hero: {
-    eyebrow: L('Industrial rope access · Since 2020', 'Industrijski vrvni dostop · Od leta 2020'),
-    title: L(
-      'Rope access and work at height for industry, energy and events.',
-      'Vrvni dostop in delo na višini za industrijo, energetiko in dogodke.',
-    ),
+    // The line above the headline names who the work is for; "Since 2020" is one of the facts below.
+    eyebrow: L('For industry, energy and events', 'Za industrijo, energetiko in dogodke'),
+    title: L('Rope access and work at height.', 'Vrvni dostop in delo na višini.'),
     /** Where the headline breaks: it is set like a poster, a line at a time. See lines() in pages/parts.mjs. */
     titleLines: {
-      en: ['Rope access and', 'work at height for', 'industry, energy', 'and events.'],
-      sl: ['Vrvni dostop in', 'delo na višini', 'za industrijo,', 'energetiko', 'in dogodke.'],
+      en: ['Rope access and', 'work at height.'],
+      sl: ['Vrvni dostop in', 'delo na višini.'],
+    },
+    /** The same on the sharing picture, which is narrower. */
+    cardLines: {
+      en: ['Rope access', 'and work', 'at height.'],
+      sl: ['Vrvni dostop', 'in delo', 'na višini.'],
     },
     lead: L(
       'IRATA-certified technicians for high-bay warehouses, steel structures, photovoltaic installations, arenas and stages. Based in Slovenia, on site across Germany, the Netherlands, Belgium and the wider EU.',
