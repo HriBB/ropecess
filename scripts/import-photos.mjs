@@ -55,7 +55,8 @@ const PHOTOS = [
   ['rack-tower-crane', `${all}/IMG_20200711_072946.jpg`],
   ['warehouse-structure', `${all}/IMG_20211020_094549.jpg`],
   ['steel-beam-pair', `${all}/IMG_20211008_131450_1.jpg`],
-  ['steel-frame-crew', `${all}/IMG_20200615_114318.jpg`],
+  // Without the left edge: the lift basket there carries a rental company's name.
+  ['steel-frame-crew', `${all}/IMG_20200615_114318.jpg`, { crop: { left: 0.265, top: 0.14, width: 0.735, height: 0.75 } }],
   ['steel-frame-technician', `${all}/IMG_20211006_124328.jpg`],
   ['lattice-tower', `${owner}/20240131_114530.jpg`],
   ['lattice-tower-climb', `${owner}/20240131_114507.jpg`],
@@ -102,7 +103,8 @@ const PHOTOS = [
   ['rope-descender-rock', `${all}/IMG_20221007_145327.jpg`],
 
   // Hydro-blasting
-  ['hydro-blasting', `${owner}/20240923_132552.heic`],
+  // Without the right edge: the technician's sleeve there carries another firm's name.
+  ['hydro-blasting', `${owner}/20240923_132552.heic`, { crop: { left: 0, top: 0, width: 0.79, height: 1 } }],
   ['hydro-blasting-mist', `${owner}/20240923_115640.heic`],
   ['hydro-nozzle', `${owner}/20240923_115633.heic`],
   ['headframe', `${owner}/20240925_162328.heic`],
@@ -113,10 +115,11 @@ const PHOTOS = [
   ['rope-descender-roof', `${owner}/20230124_120623.jpg`],
   ['rope-anchors', `${all}/20230417_133155.jpg`],
 
-  // Professional Height Cleaning: the old site's set, numbered as its page groups them
-  // (00-02 windows, 03-05 sealing, 06-08 facade and steel, 09-11 how we work, 12-14 why us).
+  // Professional Height Cleaning: the old site's set, under the old site's numbers.
+  // Left out: 01 and 09 (the name of the bank on the building), 04 (a car dealer's
+  // signs right under the technician) and 11 (a DIY chain's bucket and a lettered lorry).
   ['height-cleaning-banner', `${legacy}/height-cleaning/banner.jpg`],
-  ...Array.from({ length: 15 }, (_, i) => String(i).padStart(2, '0')).map((n) => [
+  ...['00', '02', '03', '05', '06', '07', '08', '10', '12', '13', '14'].map((n) => [
     `height-cleaning-${n}`,
     `${legacy}/height-cleaning/height-cleaning-${n}.jpg`,
   ]),
