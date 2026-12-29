@@ -29,11 +29,3 @@ The project phase where the method for safely reaching the work area (rope acces
 **Space Net**:
 A custom suspended net installation built for events and festivals: a product line Ropecess builds, distinct from a **Service**. It has its own page and never appears on the homepage.
 _Avoid_: spacenet (one word, except in the page's address), net service
-
-**Template**:
-One of three candidate designs of the site, each showing the same homepage and Services page content, built so the owner can pick the site's look. Identified by number and name.
-_Avoid_: variant, theme, mockup, prototype
-
-**Template Preview**:
-The place where the owner browses and compares all **Templates** before picking one. Excluded from search indexing, and removed once a **Template** is picked.
-_Avoid_: staging, demo site, test site
