@@ -1,0 +1,4 @@
+/* The privacy notice: plain text in one column, with nothing of its own
+   beyond what every page shares. */
+@import './base.css';
+@source './privacy.mjs';

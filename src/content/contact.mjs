@@ -1,25 +1,29 @@
-// Contact page: the old site's text in both languages. The page and its
-// Inquiry form are built in the next phase.
+// Contact page: where every "Request a quote" button leads. The form's own
+// texts are in content/inquiry.mjs, the company's details in content/site.mjs.
 import { L } from '../lib/html.mjs'
 
 export const contact = {
   meta: {
-    title: L('Contact Us', 'Kontakt'),
+    title: L(
+      'Contact — Request a Quote for Work at Height | Ropecess',
+      'Kontakt — povpraševanje za delo na višini | Ropecess',
+    ),
     description: L(
-      'Get in touch with Ropecess to discuss your project requirements. Our team is here to help you with your construction and access needs.',
-      'Stopite v stik z Ropecess in se pogovorite o zahtevah vašega projekta. Naša ekipa vam je na voljo za vaše gradbene in dostopne potrebe.',
+      'Request a quote for rope access and work at height. Send Ropecess the scope, location and timing of your project, or call +386 40 231 311.',
+      'Pošljite povpraševanje za vrvni dostop in delo na višini. Sporočite nam obseg, lokacijo in časovni okvir projekta ali pokličite +386 40 231 311.',
     ),
   },
-  hero: { title: L('Contact Us', 'Kontakt') },
-  form: {
-    name: L('Name', 'Ime'),
-    email: L('Email', 'E-pošta'),
-    message: L('Message', 'Sporočilo'),
-    button: L('Send Message', 'Pošlji sporočilo'),
-    error: L('Form contains errors', 'Obrazec vsebuje napake'),
-    success: L(
-      'Thank you for your inquiry. We will get back to you as soon as possible.',
-      'Hvala za vaše povpraševanje. Odgovorili vam bomo v najkrajšem možnem času.',
+  hero: {
+    eyebrow: L('Contact', 'Kontakt'),
+    title: L('Request a quote.', 'Pošljite povpraševanje.'),
+    titleLines: { en: ['Request', 'a quote.'], sl: ['Pošljite', 'povpraševanje.'] },
+    lead: L(
+      'Send us the scope, location and timing of your project. We reply with a clear plan and a quote.',
+      'Pošljite nam obseg, lokacijo in časovni okvir projekta. Odgovorimo z jasnim načrtom in ponudbo.',
     ),
   },
+  direct: L('Or reach us directly', 'Ali nas pokličite oziroma nam pišite'),
+  company: L('Company details', 'Podatki o podjetju'),
+  formTitle: L('Your Inquiry', 'Vaše povpraševanje'),
+  photo: 'steel-frame-technician',
 }
