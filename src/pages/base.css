@@ -309,6 +309,34 @@
     transform: translateX(0.1875rem);
   }
 
+  /* ── Photos while they load ─────────────────────────────────────────────
+     Until its file has loaded, a photo shows its own background: a copy 16
+     pixels long, which the build adds to the page's stylesheet as one rule
+     per photo (see placeholderCss() in images.mjs). */
+  [class*='lq-'] {
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  /* Then the photo comes into focus: site.js adds this class when the file
+     arrives. The clip keeps the blur from spilling over the photo's edges.
+     The photo must not fade in, as that would fade its background too. */
+  @media (prefers-reduced-motion: no-preference) {
+    .blur-up {
+      animation: blur-up 0.45s ease-out;
+    }
+  }
+  @keyframes blur-up {
+    from {
+      filter: blur(1rem);
+      clip-path: inset(0);
+    }
+    to {
+      filter: blur(0);
+      clip-path: inset(0);
+    }
+  }
+
   /* ── Header and menu ────────────────────────────────────────────────── */
   .navlink {
     position: relative;

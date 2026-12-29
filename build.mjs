@@ -60,7 +60,7 @@ async function build() {
   const { fontFaces, writeFonts } = await import('./src/lib/fonts.mjs')
   const { LANGS, localPath, pick } = await import('./src/lib/html.mjs')
   const { iconFiles, writeIcons } = await import('./src/lib/icons.mjs')
-  const { loadPhotos, writeImages } = await import('./src/lib/images.mjs')
+  const { loadPhotos, placeholderCss, writeImages } = await import('./src/lib/images.mjs')
   const seo = await import('./src/lib/seo.mjs')
   const { design, pages: pageModules, notFound } = await import('./src/pages/index.mjs')
   const og = await import('./src/pages/og.mjs')
@@ -181,7 +181,7 @@ async function build() {
           title,
           description,
           page,
-          css: styles(module.stylesheet),
+          css: styles(module.stylesheet) + (await placeholderCss(rendered.body)),
           scripts: ['site', ...(module.scripts ?? [])].map(script),
           preload: [...fontPreloads, ...(rendered.preload ?? [])],
           themeColor: design.themeColor,
@@ -229,7 +229,7 @@ async function build() {
         title: `${pick(missing.meta.title, lang)} · Ropecess`,
         description: pick(missing.meta.description, lang),
         page: { noindex: true },
-        css: styles(missing.stylesheet),
+        css: styles(missing.stylesheet) + (await placeholderCss(rendered.body)),
         scripts: [script('site')],
         preload: fontPreloads,
         themeColor: design.themeColor,

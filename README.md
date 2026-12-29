@@ -50,6 +50,8 @@ Each exists again under `/sl/`. An address that does not exist gets `/404.html`,
 
 To add or change text, edit the page's file in `src/content/`: a text without its Slovenian half fails the build. To add a photo, add a line to `scripts/import-photos.mjs`, run it, and describe the photo in `src/content/photos.mjs`. A photo must not show another company's name or logo.
 
+While a photo loads, a blurred copy of it shows in its place: the build makes one 16 pixels long for each crop a page draws and puts it in that page's stylesheet (`placeholderCss()` in `src/lib/images.mjs`). `site.js` then brings the photo into focus.
+
 ## Inquiries
 
 The forms post to the function, which sends the Inquiry as an email over SMTP. It reads its settings from environment variables set in the Netlify UI:

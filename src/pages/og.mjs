@@ -20,7 +20,7 @@ export function ogCard({ lang }, card) {
   return {
     body: `${wordmarkSymbol}
 <div class="og">
-  <div class="og-photo">${photo(key, lang, { alt: '', ratio, ...(focus && { focus }), widths: [800], sizes: '520px', eager: true })}</div>
+  <div class="og-photo">${photo(key, lang, { alt: '', ratio, ...(focus && { focus }), widths: [800], sizes: '520px', eager: true, placeholder: false })}</div>
   <div class="og-copy">
     ${mark('h-[1.375rem]')}
     <p class="display og-title ${size}">${lines(card.title, lang, card.breaks)}</p>

@@ -364,7 +364,8 @@ function contentSecurityPolicy(config, pages) {
     "default-src 'none'",
     ["script-src 'self'", ...analytics, ...scripts].join(' '),
     ['style-src', ...(styles.length ? styles : ["'none'"])].join(' '),
-    "img-src 'self'",
+    // data: is for the photos' placeholders, which sit in the stylesheet (see images.mjs).
+    "img-src 'self' data:",
     "font-src 'self'",
     ["connect-src 'self'", ...analytics].join(' '),
     "manifest-src 'self'",

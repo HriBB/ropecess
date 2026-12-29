@@ -96,6 +96,15 @@ for (const pagePath of pages) {
   })
 }
 
+test('every photo has a placeholder to show while it loads', async ({ page }) => {
+  await page.goto('/')
+  const backgrounds = await page
+    .locator('main img')
+    .evaluateAll((images) => images.map((image) => getComputedStyle(image).backgroundImage))
+  expect(backgrounds.length).toBeGreaterThan(0)
+  for (const background of backgrounds) expect(background).toMatch(/^url\("data:image\/webp/)
+})
+
 test('missing paths get the 404 page of their language with status 404', async ({ page }) => {
   for (const [missing, lang] of [
     ['/no/such/page', 'en'],
