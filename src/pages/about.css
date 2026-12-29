@@ -1,0 +1,198 @@
+/* The About page: the story beside a tall photo that stays in view, three
+   photos of the work, the company's facts as a ledger, and the two ways on. */
+@import './base.css';
+@source './about.mjs';
+
+@layer components {
+  /* The opening photo (.phero in base.css) has its people at the left edge:
+     where the screen is narrower than the photo's shape, cut the right side. */
+  .phero-photo img {
+    object-position: 12% 50%;
+  }
+  /* On wide screens the lower of the two technicians lies under the headline.
+     The fade is solid a little higher here than elsewhere, so that his helmet
+     does not show through it as a smudge. */
+  @media (min-width: 64rem) {
+    .phero-photo::after {
+      background:
+        linear-gradient(to bottom, rgb(16 18 20 / 0.9) 0, rgb(16 18 20 / 0) 32%),
+        linear-gradient(to top, #101214 0, #101214 24%, rgb(16 18 20 / 0.93) 30%, rgb(16 18 20 / 0) 66%);
+    }
+  }
+
+  /* ── The story ──────────────────────────────────────────────────────────
+     Narrow screens: the photo as a band from edge to edge, then the
+     passages. Wide screens: the photo fills the left of the screen, top to
+     bottom, and stays there while the passages pass beside it. */
+  .story {
+    display: grid;
+  }
+  .story-photo {
+    position: relative;
+    aspect-ratio: 3 / 2;
+  }
+  .story-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 45% 50%;
+  }
+  .story-copy {
+    padding: 3.5rem var(--gutter) 4.5rem;
+  }
+  .passage {
+    padding-block: 2.25rem;
+    border-top: 1px solid var(--color-steel);
+  }
+  .passage:last-child {
+    padding-bottom: 0;
+  }
+  @media (min-width: 64rem) {
+    .story {
+      grid-template-columns: 5fr 7fr;
+      align-items: start;
+    }
+    .story-photo {
+      position: sticky;
+      top: 0;
+      aspect-ratio: auto;
+      height: clamp(30rem, 100svh, 56rem);
+    }
+    .story-copy {
+      padding: 5.5rem clamp(2.5rem, 5.5vw, 6rem) 6.5rem;
+    }
+    .passage {
+      padding-block: 3.25rem;
+    }
+  }
+
+  /* ── Three photos of the work ───────────────────────────────────────────
+     Phones: the wide one, then the two tall ones side by side. Wider
+     screens: one row. The columns are 2 : 1 : 1 and the shapes 3/2 and 3/4,
+     so all three come out the same height. */
+  .trio {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--seam);
+    margin-top: var(--seam);
+  }
+  .trio-wide {
+    grid-column: 1 / -1;
+    aspect-ratio: 3 / 2;
+  }
+  .trio-tall {
+    aspect-ratio: 3 / 4;
+  }
+  .trio img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* On a phone the three are far below the first screen. A photo that is
+     not drawn is not fetched, so they do not load alongside the opening
+     photo; the browser draws them as they come near. (As with the tiles of
+     the homepage, a capture of the whole page in one piece shows them empty.) */
+  @media (max-width: 47.99rem) {
+    .trio > div {
+      content-visibility: auto;
+    }
+  }
+  @media (min-width: 48rem) {
+    .trio {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+    .trio-wide {
+      grid-column: auto;
+    }
+  }
+
+  /* ── The company's facts: a ledger, a fact to a line ────────────────── */
+  .ledger > div {
+    display: grid;
+    gap: 0.25rem;
+    padding-block: 1.0625rem;
+    border-top: 1px solid var(--color-steel);
+  }
+  .ledger > div:last-child {
+    border-bottom: 1px solid var(--color-steel);
+  }
+  .ledger dt {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .ledger dd {
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  @media (min-width: 40rem) {
+    .ledger > div {
+      grid-template-columns: 13rem 1fr;
+      align-items: baseline;
+      gap: 1.5rem;
+    }
+  }
+
+  /* ── The two ways on: each a panel that answers to its title ────────── */
+  .doors {
+    display: grid;
+    gap: var(--seam);
+  }
+  .door {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.5rem 2rem;
+    border-top: 2px solid var(--color-chalk);
+    background: var(--color-raised);
+    transition: border-color 0.15s;
+  }
+  .door:hover {
+    border-top-color: var(--color-signal);
+  }
+  /* The title is the link; it answers to the whole panel. */
+  .door-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .door-link:focus-visible {
+    outline: none;
+  }
+  .door-link:focus-visible::after {
+    outline: 2px solid var(--color-signal);
+    outline-offset: -5px;
+  }
+  .door-more {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 2.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .door-more .icon {
+    color: var(--color-signal);
+  }
+  .door:hover .door-more .icon {
+    transform: translateX(0.25rem);
+  }
+  @media (min-width: 48rem) {
+    .doors {
+      grid-template-columns: 1fr 1fr;
+    }
+    .door {
+      padding: 2.75rem 2.5rem 2.5rem;
+    }
+  }
+}

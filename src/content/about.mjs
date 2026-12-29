@@ -1,33 +1,111 @@
-// About page: the old site's text in both languages, carried over with its
-// typos fixed and "founded five years ago" replaced by the year, which does
-// not go out of date. The page itself is built in the next phase.
+// About page: who Ropecess is, for a buyer deciding whether to work with it.
+// The old site's "Our Story", tightened. What the owner says of the company
+// stays: it grew out of climbing and highlining, it works closely with the
+// client, safety comes first. What nobody can check is gone: "a trusted
+// name", "extensive experience", "exceptional results", "excellence".
+//
+// The company's facts (name, founder, date, address, numbers, markets) are
+// never typed here: the page and the texts below read them from site.mjs.
 import { L } from '../lib/html.mjs'
+import { site } from './site.mjs'
 
 export const about = {
   meta: {
-    title: L('Our Story', 'Naša zgodba'),
+    title: L(
+      `About — Rope Access & Work at Height Contractor since ${site.foundedYear} | Ropecess`,
+      `O nas — izvajalec vrvnega dostopa in del na višini od leta ${site.foundedYear} | Ropecess`,
+    ),
     description: L(
-      'Ropecess offers a range of specialized solutions such as photovoltaic installation, rock cleaning, venue rigging, and rope access in confined spaces.',
-      'Ropecess ponuja specializirane rešitve, kot so montaža fotovoltaike, čiščenje skal, odrska tehnika in vrvni dostop v utesnjenih prostorih.',
+      `Ropecess is a rope access and work-at-height contractor from Slovenia, founded in ${site.foundedYear} by ${site.founder}. IRATA-certified technicians, on site across Germany, the Netherlands, Belgium and the EU.`,
+      `Ropecess je slovenski izvajalec vrvnega dostopa in del na višini, ki ga je leta ${site.foundedYear} ustanovil ${site.founder}. Tehniki s certifikatom IRATA, na terenu v Sloveniji, Nemčiji, na Nizozemskem, v Belgiji in po EU.`,
     ),
   },
-  hero: { title: L('Our Story', 'Naša zgodba') },
-  paragraphs: [
-    L(
-      'At Ropecess, we specialize in providing high-quality rope work and height steel construction services, along with a range of other specialized services such as photovoltaic installation, rock cleaning, venue rigging, and rope access in confined spaces. With a deep-rooted passion for climbing and highline adventures, we have turned our love for vertical pursuits into a thriving business.',
-      'V podjetju Ropecess smo specializirani za visokokakovostna vrvna dela in montažo jeklenih konstrukcij na višini, skupaj z vrsto drugih specializiranih storitev, kot so montaža fotovoltaike, čiščenje skal, odrska tehnika in vrvni dostop v utesnjenih prostorih. Z globoko zakoreninjeno strastjo do plezanja in highlina smo svojo ljubezen do vertikalnih podvigov spremenili v uspešen posel.',
+
+  hero: {
+    eyebrow: L('About Ropecess', 'O podjetju Ropecess'),
+    title: L(
+      `Climbers first. Contractors since ${site.foundedYear}.`,
+      `Najprej plezalci. Od leta ${site.foundedYear} izvajalci.`,
     ),
-    L(
-      'Founded in 2020, we have quickly become a trusted name in our industry. Our team boasts extensive experience and holds an IRATA certificate, ensuring that we meet the highest safety and operational standards.',
-      'Ustanovljeni leta 2020 smo hitro postali zaupanja vredno ime v naši panogi. Naša ekipa se ponaša z obsežnimi izkušnjami in ima certifikat IRATA, kar zagotavlja, da izpolnjujemo najvišje varnostne in operativne standarde.',
+    /** Where the headline breaks: see lines() in pages/parts.mjs. */
+    titleLines: {
+      en: ['Climbers first.', 'Contractors', `since ${site.foundedYear}.`],
+      sl: ['Najprej plezalci.', `Od leta ${site.foundedYear}`, 'izvajalci.'],
+    },
+    photo: 'steel-beam-pair',
+  },
+
+  /** The first paragraph, set large. It says what the homepage says of the company, no more. */
+  standfirst: L(
+    'Ropecess is a specialist contractor for rope access and work at height. We are based in Slovenia and work on site across Germany, the Netherlands, Belgium and the wider EU.',
+    'Ropecess je specializiran izvajalec vrvnega dostopa in del na višini. Doma smo v Sloveniji, delamo pa tudi v Nemčiji, na Nizozemskem, v Belgiji in drugod po EU.',
+  ),
+
+  /** The story, a passage at a time, beside one tall photo. */
+  story: {
+    label: L('Our story', 'Naša zgodba'),
+    photo: 'rock-face-road',
+    passages: [
+      {
+        title: L('It started with climbing.', 'Začelo se je s plezanjem.'),
+        text: L(
+          `Ropecess grew out of a passion for climbing and highlining. In ${site.foundedYear} we turned that love of vertical ground into a company.`,
+          `Ropecess je zrasel iz strasti do plezanja in highlina. Leta ${site.foundedYear} smo to ljubezen do vertikale spremenili v podjetje.`,
+        ),
+      },
+      {
+        title: L('Rope work and steel at height.', 'Vrvna dela in jeklo na višini.'),
+        text: L(
+          'We specialise in rope work and steel construction at height, together with photovoltaic installation, rock cleaning, venue rigging and rope access in confined spaces. Our rope access technicians are IRATA-certified.',
+          'Specializirani smo za vrvna dela in montažo jeklenih konstrukcij na višini, poleg tega pa še za montažo fotovoltaike, čiščenje skal, odrsko tehniko in vrvni dostop v utesnjenih prostorih. Naši vrvni tehniki imajo certifikat IRATA.',
+        ),
+      },
+      {
+        title: L('Built around your project.', 'Po meri vašega projekta.'),
+        text: L(
+          'Technical skill is only part of the job. We work closely with you to understand what the project requires, and shape our solution around its goals.',
+          'Tehnično znanje je le del posla. Z vami tesno sodelujemo, da razumemo zahteve projekta, in rešitev prilagodimo njegovim ciljem.',
+        ),
+      },
+      {
+        title: L('Safety first, on every site.', 'Varnost na prvem mestu.'),
+        text: L(
+          'Safety comes first in everything we do. We keep strictly to industry regulations, so that the site is a safe place to work for our team and for our clients.',
+          'Varnost je pri vsem, kar počnemo, na prvem mestu. Dosledno spoštujemo predpise panoge, da je delovišče varno za našo ekipo in za naročnike.',
+        ),
+      },
+    ],
+  },
+
+  /** Three photos of the work, between the story and the facts: one wide, two tall. */
+  photos: { wide: 'racking-interior', tall: ['stage-riggers-sky', 'beam-sunset'] },
+
+  /**
+   * The company's facts as a list. Only the labels and the three values that
+   * are sentences are written here; every other value comes from site.mjs.
+   */
+  facts: {
+    eyebrow: L('The company', 'Podjetje'),
+    title: L('Who you are dealing with.', 'S kom sodelujete.'),
+    lead: L(
+      'The company behind the name Ropecess, as it is registered in Slovenia.',
+      'Podjetje za imenom Ropecess, kot je vpisano v Sloveniji.',
     ),
-    L(
-      'What sets us apart is not just our technical proficiency: it’s our commitment to delivering exceptional results with a personal touch. We prioritize your needs and work closely with you to understand your requirements, ensuring that our solutions are tailor-made to meet your specific project goals.',
-      'Kar nas ločuje od drugih, ni le naša tehnična usposobljenost – to je naša zavezanost k doseganju izjemnih rezultatov z osebnim pristopom. Prednost dajemo vašim potrebam in tesno sodelujemo z vami, da razumemo vaše zahteve ter zagotovimo, da so naše rešitve prilagojene vašim specifičnim projektnim ciljem.',
-    ),
-    L(
-      'Whether it’s constructing steel structures at great heights or harnessing renewable energy through photovoltaic installations, Ropecess is dedicated to delivering excellence in every project we undertake. Safety remains at the forefront of everything we do, and we strictly adhere to industry regulations to provide a secure working environment for our team and clients alike.',
-      'Bodisi gre za gradnjo jeklenih konstrukcij na velikih višinah ali za izkoriščanje obnovljive energije s fotovoltaičnimi napravami, je Ropecess predan odličnosti pri vsakem projektu, ki se ga lotimo. Varnost ostaja v ospredju vsega, kar počnemo, in dosledno spoštujemo industrijske predpise za zagotavljanje varnega delovnega okolja za našo ekipo in stranke.',
-    ),
-  ],
+    labels: {
+      legalName: L('Legal name', 'Polni naziv'),
+      founder: L('Founder and owner', 'Ustanovitelj in lastnik'),
+      founded: L('Founded', 'Ustanovljeno'),
+      address: L('Registered address', 'Sedež'),
+      certification: L('Certification', 'Certifikat'),
+      markets: L('Where we work', 'Kje delamo'),
+      stages: L('Stage building', 'Gradnja odrov'),
+    },
+    certification: L('IRATA-certified rope access technicians', 'Vrvni tehniki s certifikatom IRATA'),
+    /** Follows the names of the countries in site.markets. */
+    widerEu: L('and the wider EU', 'in širša EU'),
+    stages: L('Large stages for StageCo Nederland and Belgium', 'Veliki odri za StageCo Nederland in Belgium'),
+  },
+
+  /** The two ways on. Their titles and texts are the homepage's and the Service catalogue's. */
+  next: { title: L('Where to next', 'Kam naprej') },
 }
