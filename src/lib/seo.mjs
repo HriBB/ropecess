@@ -1,14 +1,14 @@
 // What the site tells machines: the tags in <head>, the structured data
 // (JSON-LD), /llms.txt for AI assistants, robots.txt, sitemap.xml and the
-// Netlify _headers file. All of it is generated from the content files and
-// only repeats what the pages themselves say: to add a fact, put it in
-// content/site.mjs and on a page first.
+// Netlify _headers and _redirects files. All of it is generated from the
+// content files and only repeats what the pages themselves say: to add a
+// fact, put it in content/site.mjs and on a page first.
 import { createHash } from 'node:crypto'
 
 import { home } from '../content/home.mjs'
-import { capabilitiesOf, services } from '../content/services.mjs'
-import { PAGES, site } from '../content/site.mjs'
-import { DEFAULT_LANG, LOCALES, attrs, esc, pick } from './html.mjs'
+import { capabilitiesOf, services, servicesPage } from '../content/services.mjs'
+import { PAGES, site, ui } from '../content/site.mjs'
+import { DEFAULT_LANG, LANGS, LOCALES, attrs, esc, pick } from './html.mjs'
 
 const on = (value) => ['true', '1'].includes(String(value ?? '').trim().toLowerCase())
 
@@ -115,7 +115,7 @@ function organization(config, lang, { urls, image, detailed }) {
       capabilitiesOf(s.id).length && {
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
-          name: `${pick(s.title, lang)}: specialist capabilities`,
+          name: `${pick(s.title, lang)}: ${pick(servicesPage.capabilities.title, lang).toLowerCase()}`,
           itemListElement: capabilitiesOf(s.id).map((c) => ({
             '@type': 'Offer',
             itemOffered: { '@type': 'Service', name: pick(c.title, lang), description: pick(c.text, lang) },
@@ -238,10 +238,13 @@ export const jsonLdTag = (data) =>
 /**
  * /llms.txt: the company as short Markdown for AI assistants, in the format of
  * https://llmstxt.org. In English, the site's default language.
- *   pages   [{ key, url }] of the pages that exist, keys from PAGES
+ *   pages   [{ key, lang, url }] of the pages that exist, keys from PAGES
  */
-export function llmsTxt({ pages }) {
+export function llmsTxt({ pages: every }) {
   const en = (value) => pick(value, 'en')
+  const pages = every.filter((p) => p.lang === DEFAULT_LANG)
+  /** The homepage in each other language, for the end of the list of pages. */
+  const translations = every.filter((p) => p.key === 'home' && p.lang !== DEFAULT_LANG)
   const url = (key) => pages.find((p) => p.key === key)?.url
   const { street, postalCode, city, country } = site.address
   const markets = site.markets.map((m) => en(m.name))
@@ -288,7 +291,10 @@ ${home.howWeWork.steps.map((step, i) => `${i + 1}. ${en(step.title)}: ${en(step.
 ${url('contact') ? `- Request a quote: ${url('contact')}\n` : ''}
 ## Pages
 
-${pages.map((p) => `- [${en(PAGES[p.key].label)}](${p.url})`).join('\n')}
+${[
+  ...pages.map((p) => `- [${en(PAGES[p.key].label)}](${p.url})`),
+  ...translations.map((p) => `- [${ui.languageNames[p.lang]}](${p.url}): the same pages in ${p.lang === 'sl' ? 'Slovenian' : p.lang}`),
+].join('\n')}
 `
 }
 
@@ -319,8 +325,18 @@ ${entries.map(entry).join('\n')}
 }
 
 // ---------------------------------------------------------------------------
-// Netlify _headers
+// Netlify _redirects and _headers
 // ---------------------------------------------------------------------------
+
+/**
+ * The Netlify `_redirects` file. Netlify answers an address that does not
+ * exist with /404.html; these rules give addresses under another language's
+ * folder that language's page instead: /sl/… gets /sl/404.html.
+ */
+export function redirectsFile() {
+  const rules = LANGS.filter((lang) => lang !== DEFAULT_LANG).map((lang) => `/${lang}/*  /${lang}/404.html  404`)
+  return `${rules.join('\n')}\n`
+}
 
 const sha256 = (text) => `'sha256-${createHash('sha256').update(text).digest('base64')}'`
 

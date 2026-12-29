@@ -1,15 +1,21 @@
 // Serves dist/ the way Netlify will: with the response headers from
 // dist/_headers (so the Content-Security-Policy is enforced locally too),
-// compressed text, and dist/404.html for addresses that do not exist.
+// compressed text, the 404 pages dist/_redirects names, and the functions of
+// netlify/functions at their paths.
 //
 //   node scripts/serve.mjs [port]
-import { existsSync, readFileSync, statSync } from 'node:fs'
+//
+// An Inquiry sent to this server is not emailed unless the EMAIL_* variables
+// are set (see netlify/functions/inquiry.mjs). Set INQUIRY_OUTBOX to a file
+// to collect Inquiries there instead.
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib'
 
-const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', process.env.OUT_DIR || 'dist')
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
+const dist = path.join(root, process.env.OUT_DIR || 'dist')
 const port = Number(process.argv[2] || process.env.PORT || 4310)
 const host = process.env.HOST || '127.0.0.1'
 
@@ -53,6 +59,47 @@ function headerRules() {
   return rules
 }
 
+/**
+ * The 404 rules of a Netlify _redirects file ("/sl/*  /sl/404.html  404"), as
+ * [{ prefix, page }]: the page for a missing address that starts with the prefix.
+ */
+function missingPages() {
+  const file = path.join(dist, '_redirects')
+  if (!existsSync(file)) return []
+  return readFileSync(file, 'utf8')
+    .split('\n')
+    .map((line) => line.trim().split(/\s+/))
+    .filter(([from, , status]) => status === '404' && from?.endsWith('/*'))
+    .map(([from, to]) => ({ prefix: from.slice(0, -1), page: to }))
+}
+
+/**
+ * The functions in netlify/functions, by the path each one's config names.
+ * A function takes a web Request and returns a web Response, as on Netlify.
+ */
+const functions = new Map()
+const functionsDir = path.join(root, 'netlify/functions')
+if (existsSync(functionsDir)) {
+  for (const name of readdirSync(functionsDir).filter((file) => file.endsWith('.mjs'))) {
+    const { default: handler, config } = await import(pathToFileURL(path.join(functionsDir, name)).href)
+    for (const route of [config?.path ?? `/.netlify/functions/${name.slice(0, -4)}`].flat()) functions.set(route, handler)
+  }
+}
+
+async function runFunction(handler, req, res) {
+  const chunks = []
+  for await (const chunk of req) chunks.push(chunk)
+  const hasBody = !['GET', 'HEAD'].includes(req.method)
+  const request = new Request(`http://${req.headers.host}${req.url}`, {
+    method: req.method,
+    headers: req.headers,
+    body: hasBody ? Buffer.concat(chunks) : undefined,
+  })
+  const response = await handler(request, { ip: req.socket.remoteAddress, deploy: { context: 'dev' } })
+  res.writeHead(response.status, Object.fromEntries(response.headers))
+  res.end(Buffer.from(await response.arrayBuffer()))
+}
+
 /** Compressed bodies, kept per file and modification time. */
 const compressed = new Map()
 function compress(file, mtimeMs, encoding) {
@@ -71,6 +118,13 @@ function compress(file, mtimeMs, encoding) {
 
 createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
+  if (functions.has(pathname)) {
+    runFunction(functions.get(pathname), req, res).catch((error) => {
+      console.error(error)
+      res.writeHead(500).end('The function failed.')
+    })
+    return
+  }
   let file = path.join(dist, path.normalize(pathname))
   if (!file.startsWith(dist)) file = dist
   if (existsSync(file) && statSync(file).isDirectory()) {
@@ -81,8 +135,9 @@ createServer((req, res) => {
     file = path.join(file, 'index.html')
   }
   let status = 200
-  if (!existsSync(file) || path.basename(file) === '_headers') {
-    file = path.join(dist, '404.html')
+  if (!existsSync(file) || ['_headers', '_redirects'].includes(path.basename(file))) {
+    const own = missingPages().find((rule) => pathname.startsWith(rule.prefix))
+    file = path.join(dist, own?.page ?? '404.html')
     status = 404
   }
   const { mtimeMs } = statSync(file)

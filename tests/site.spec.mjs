@@ -13,7 +13,7 @@ import { expect, test } from '@playwright/test'
 const dist = path.join(process.cwd(), process.env.OUT_DIR || 'dist')
 const distFile = (file) => readFileSync(path.join(dist, file), 'utf8')
 
-/** URL paths of every page in dist/: "/", "/1/", "/1/services/", … */
+/** URL paths of every page in dist/: "/", "/services/", "/sl/", "/sl/services/", … */
 function pagePaths(dir = dist) {
   return readdirSync(dir).flatMap((name) => {
     const file = path.join(dir, name)
@@ -96,23 +96,49 @@ for (const pagePath of pages) {
   })
 }
 
-test('missing paths get the 404 page with status 404', async ({ page }) => {
-  const response = await page.goto('/no/such/page')
-  expect(response?.status()).toBe(404)
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+test('missing paths get the 404 page of their language with status 404', async ({ page }) => {
+  for (const [missing, lang] of [
+    ['/no/such/page', 'en'],
+    ['/sl/no/such/page', 'sl'],
+  ]) {
+    const response = await page.goto(missing)
+    expect(response?.status(), missing).toBe(404)
+    await expect(page.locator('html')).toHaveAttribute('lang', lang)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex')
+  }
 })
 
-test('every response is marked noindex during the Template Preview', async ({ request }) => {
+test('every page names itself and its other language to search engines', async () => {
+  for (const pagePath of pages) {
+    const html = distFile(`${pagePath}index.html`)
+    const other = pagePath.startsWith('/sl/') ? pagePath.slice(3) : `/sl${pagePath}`
+    expect(pages, `${pagePath} exists in the other language`).toContain(other)
+    const hrefOf = (pattern) => new URL(html.match(pattern)?.[1] ?? 'http://missing.invalid/').pathname
+    expect(hrefOf(/<link rel="canonical" href="([^"]+)"/), `${pagePath} canonical`).toBe(pagePath)
+    for (const [lang, target] of [
+      ['en', pagePath.startsWith('/sl/') ? other : pagePath],
+      ['sl', pagePath.startsWith('/sl/') ? pagePath : other],
+    ]) {
+      expect(hrefOf(new RegExp(`<link rel="alternate" hreflang="${lang}" href="([^"]+)"`)), `${pagePath} ${lang}`).toBe(target)
+    }
+    expect(html, `${pagePath} declares its language`).toContain(`<html lang="${pagePath.startsWith('/sl/') ? 'sl' : 'en'}">`)
+  }
+})
+
+// The build under test is not the production one (PUBLIC_INDEXABLE is unset), as on a Deploy Preview.
+test('a build that is not for production marks every response noindex', async ({ request }) => {
   for (const pagePath of pages) {
     const response = await request.get(pagePath)
     expect(response.headers()['x-robots-tag'], pagePath).toBe('noindex')
   }
+  expect(distFile('robots.txt')).not.toContain('Sitemap:')
 })
 
 test('the policy allows exactly the inline styles and scripts the pages have', async () => {
   const headers = distFile('_headers')
   expect(headers).not.toContain("'unsafe-inline'")
-  for (const pagePath of [...pages, '/404.html']) {
+  for (const pagePath of [...pages, '/404.html', '/sl/404.html']) {
     const html = distFile(pagePath.endsWith('/') ? `${pagePath}index.html` : pagePath)
     expect(html, `${pagePath} has no style attributes`).not.toMatch(/<[^>]+\sstyle\s*=/i)
     for (const [, body] of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {

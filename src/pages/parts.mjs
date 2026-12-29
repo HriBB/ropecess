@@ -1,8 +1,8 @@
-// Small pieces the pages of this Template share: photos by key, icons, the
-// wordmark and headlines set in lines.
-import { photo as catalogue } from '../../content/photos.mjs'
-import { attrs, esc, pick } from '../../lib/html.mjs'
-import { img, picture, preloadLinks } from '../../lib/images.mjs'
+// Small pieces the pages share: photos by key, icons, the wordmark, headlines
+// set in lines, and the opening photo of an inner page.
+import { photo as catalogue } from '../content/photos.mjs'
+import { attrs, esc, pick } from '../lib/html.mjs'
+import { img, picture, preloadLinks } from '../lib/images.mjs'
 
 /** Text of an L() pair, escaped for HTML. */
 export const t = (value, lang) => esc(pick(value, lang))
@@ -86,3 +86,51 @@ export function sentences(title, lang) {
 /** A link drawn as a button. `kind` is 'signal', 'ghost' or 'dark'. */
 export const button = (href, label, kind = 'signal', { arrow = false, cls = '' } = {}) =>
   `<a${attrs({ href, class: `btn btn-${kind} ${cls}`.trim() })}>${esc(label)}${arrow ? icon.arrow() : ''}</a>`
+
+/**
+ * The photo an inner page opens with, in its three crops: square on phones,
+ * 16/9 on tablets, 21/9 on wide screens. Give each crop the point it must
+ * keep in view where the catalogue's own focus point does not suit it: the
+ * lower part of the photo lies under the fade the headline stands on.
+ * Hand the result to pageHero() and to pageHeroPreload().
+ */
+export function heroPhoto(key, { phone, tablet, wide } = {}) {
+  const at = (focus) => (focus ? { focus } : {})
+  return {
+    key,
+    options: {
+      ratio: '1/1',
+      ...at(phone),
+      // Phones: the headline's fade lies over the photo, so PHONE asks for a lighter file.
+      widths: [480, 640, 750],
+      sizes: PHONE,
+      sources: [
+        { media: '(min-width: 64rem)', ratio: '21/9', ...at(wide), widths: [1280, 1600, 2000], sizes: '100vw' },
+        { media: '(min-width: 40rem)', ratio: '16/9', ...at(tablet ?? wide), widths: [800, 1200, 1600], sizes: '100vw' },
+      ],
+    },
+  }
+}
+
+/**
+ * The opening of an inner page: its photo as wide as the screen, fading into
+ * graphite, with the eyebrow and the headline standing on that fade.
+ *   photo     from heroPhoto()
+ *   eyebrow   L() pair
+ *   title     L() pair
+ *   breaks    where the headline breaks, per language: see lines()
+ *   size      the headline's size class (default 'd-hero-short': its longest line may be 8em wide)
+ *   after     HTML that follows the headline, e.g. a button
+ */
+export function pageHero(lang, { photo: shot, eyebrow, title, breaks, size = 'd-hero-short', after = '' }) {
+  return `<section class="phero" aria-labelledby="page-title">
+  <div class="phero-photo">${photoSet(shot.key, lang, { ...shot.options, eager: true })}</div>
+  <div class="phero-copy wrap">
+    <p class="eyebrow">${t(eyebrow, lang)}</p>
+    <h1 id="page-title" class="display ${size} mt-4">${lines(title, lang, breaks)}</h1>${after}
+  </div>
+</section>`
+}
+
+/** The preload tags of a page that opens with pageHero(): return them as the page's `preload`. */
+export const pageHeroPreload = (shot) => photoPreload(shot.key, shot.options)

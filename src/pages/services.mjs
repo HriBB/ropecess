@@ -1,27 +1,16 @@
 // The Services page: five chapters, each opened by a photo as wide as the
 // screen, with the Service's Specialist Capabilities beneath it.
-import { capabilities, capabilitiesOf, services, servicesPage } from '../../content/services.mjs'
-import { pick } from '../../lib/html.mjs'
+import { capabilities, capabilitiesOf, services, servicesPage } from '../content/services.mjs'
+import { ui } from '../content/site.mjs'
+import { pick } from '../lib/html.mjs'
 import { quoteBand, shell } from './layout.mjs'
-import { PHONE, button, icon, lines, photo, photoPreload, photoSet, t } from './parts.mjs'
-import { text } from './text.mjs'
+import { PHONE, button, heroPhoto, icon, pageHero, pageHeroPreload, photo, photoSet, t } from './parts.mjs'
 
-/** The page's opening photo: the crew on a steel frame. */
-const HERO = {
-  key: 'steel-frame-crew',
-  options: {
-    // Phones. As on the homepage, the headline's fade lies over it: see PHONE.
-    ratio: '1/1',
-    focus: [0.4, 0.45],
-    widths: [480, 640, 750],
-    sizes: PHONE,
-    // Wider screens crop lower, so the crew stands above the fade the headline sits on.
-    sources: [
-      { media: '(min-width: 64rem)', ratio: '21/9', focus: [0.5, 0.62], widths: [1280, 1600, 2000], sizes: '100vw' },
-      { media: '(min-width: 40rem)', ratio: '16/9', focus: [0.5, 0.58], widths: [800, 1200, 1600], sizes: '100vw' },
-    ],
-  },
-}
+/**
+ * The page's opening photo: the crew on a steel frame. Wider screens crop
+ * lower, so the crew stands above the fade the headline sits on.
+ */
+const HERO = heroPhoto('steel-frame-crew', { phone: [0.4, 0.45], tablet: [0.5, 0.58], wide: [0.5, 0.62] })
 
 /**
  * How each chapter is illustrated.
@@ -62,10 +51,11 @@ const CHAPTERS = {
     ],
   },
   'professional-height-cleaning': {
-    opener: { key: 'height-cleaning-04', focus: [0.6, 0.55], tall: [0.85, 0.6] },
+    opener: { key: 'height-cleaning-banner', focus: [0.6, 0.5], tall: [0.78, 0.5] },
     strip: [
-      ['height-cleaning-banner', 'l'],
       ['height-cleaning-12', 'p'],
+      ['height-cleaning-07', 'p'],
+      ['height-cleaning-05', 'p'],
     ],
   },
 }
@@ -81,21 +71,15 @@ const STRIP = {
 }
 
 function hero({ lang }) {
-  const page = servicesPage.hero
-  return `<section class="shero" aria-labelledby="page-title">
-  <div class="shero-photo">${photoSet(HERO.key, lang, { ...HERO.options, eager: true })}</div>
-  <div class="shero-copy wrap">
-    <p class="eyebrow">${t(page.eyebrow, lang)}</p>
-    <h1 id="page-title" class="display d-hero-short mt-4">${lines(page.title, lang, text.servicesTitleLines)}</h1>
-  </div>
-</section>`
+  const { eyebrow, title, titleLines } = servicesPage.hero
+  return pageHero(lang, { photo: HERO, eyebrow, title, breaks: titleLines })
 }
 
 /** Under the hero: the lead, the five Services as a running order, and the Specialist Capabilities by name. */
 function index({ lang }) {
   return `<section class="wrap pt-10 pb-20 lg:pt-14 lg:pb-28">
   <p class="lead max-w-[44rem]">${t(servicesPage.hero.lead, lang)}</p>
-  <nav aria-label="${t(text.serviceIndex, lang)}" class="mt-12 lg:mt-16">
+  <nav aria-label="${t(servicesPage.indexLabel, lang)}" class="mt-12 lg:mt-16">
     <ul class="order">${services
       .map(
         (service) =>
@@ -159,7 +143,7 @@ function chapter(service, { lang, href }) {
       </div>
     </div>
   </div>
-  <div class="strip" role="group" aria-label="${t(text.photos, lang)}: ${t(service.title, lang)}" tabindex="0">
+  <div class="strip" role="group" aria-label="${t(ui.photos, lang)}: ${t(service.title, lang)}" tabindex="0">
     ${strip
       .map(([key, shape, focus]) => {
         const place = STRIP[shape]
@@ -183,11 +167,23 @@ function chapter(service, { lang, href }) {
 </article>`
 }
 
-export function servicesPageBody(context) {
-  return {
-    body: shell(context, {
-      main: [hero(context), index(context), ...services.map((service) => chapter(service, context)), quoteBand(context)].join('\n'),
-    }),
-    preload: photoPreload(HERO.key, HERO.options),
-  }
+export default {
+  meta: servicesPage.meta,
+  stylesheet: 'src/pages/services.css',
+  card: {
+    title: servicesPage.hero.title,
+    breaks: servicesPage.hero.cardLines,
+    size: 'og-title-short',
+    photo: { key: 'steel-climb', ratio: '5/6' },
+  },
+  render(context) {
+    return {
+      body: shell(context, {
+        main: [hero(context), index(context), ...services.map((service) => chapter(service, context)), quoteBand(context)].join(
+          '\n',
+        ),
+      }),
+      preload: pageHeroPreload(HERO),
+    }
+  },
 }

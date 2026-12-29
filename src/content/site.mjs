@@ -35,8 +35,9 @@ export const site = {
 }
 
 /**
- * The six pages. Their paths are the old site's URLs, kept one to one;
- * Slovenian pages repeat them under /sl (see localPath in lib/html.mjs).
+ * The pages. The first six carry the old site's URLs, kept one to one; the
+ * privacy notice is new. Slovenian pages repeat the paths under /sl (see
+ * localPath in lib/html.mjs).
  */
 export const PAGES = {
   home: { path: '/', label: L('Home', 'Domov') },
@@ -45,12 +46,13 @@ export const PAGES = {
   about: { path: '/about/', label: L('About', 'O nas') },
   spacenet: { path: '/spacenet/', label: L('Space Net', 'Space Net') },
   contact: { path: '/contact/', label: L('Contact', 'Kontakt') },
+  privacy: { path: '/privacy/', label: L('Privacy', 'Zasebnost') },
 }
 
 /** Top navigation, in order. Space Net sits quietly before Contact; the brand mark links home. */
 export const NAV = ['services', 'heightCleaning', 'about', 'spacenet', 'contact']
 
-/** Short interface texts every template needs. */
+/** Short interface texts every page needs. */
 export const ui = {
   skip: L('Skip to content', 'Preskoči na vsebino'),
   mainNav: L('Main navigation', 'Glavna navigacija'),
@@ -58,10 +60,9 @@ export const ui = {
   menu: L('Menu', 'Meni'),
   openMenu: L('Open menu', 'Odpri meni'),
   closeMenu: L('Close menu', 'Zapri meni'),
+  close: L('Close', 'Zapri'),
   language: L('Language', 'Jezik'),
   languageNames: { en: 'English', sl: 'Slovenščina' },
-  /** Said of a language whose pages are not built yet. */
-  languagePending: L('Slovenian version in preparation', 'Slovenska različica je v pripravi'),
   home: L('Ropecess home', 'Ropecess, domov'),
   phone: L('Phone', 'Telefon'),
   email: L('Email', 'E-pošta'),
@@ -70,21 +71,22 @@ export const ui = {
   registrationNo: L('Registration no.', 'Matična št.'),
   requestQuote: L('Request a quote', 'Pošljite povpraševanje'),
   allServices: L('All services', 'Vse storitve'),
+  photos: L('Photos', 'Fotografije'),
   /** Footer column headings. */
   footerPages: L('Pages', 'Strani'),
   footerContact: L('Contact', 'Kontakt'),
   footerCompany: L('Company', 'Podjetje'),
 }
 
-/**
- * The stand-in for a page the Template Preview does not show yet. The page's
- * own name is its heading; this is the text under it.
- */
-export const stub = {
-  eyebrow: L('In preparation'),
+/** The page for an address that does not exist. */
+export const notFound = {
+  title: L('Page not found', 'Strani ni mogoče najti'),
+  eyebrow: L('Error 404', 'Napaka 404'),
+  heading: L('Nothing at this height.', 'Na tej višini ni ničesar.'),
   text: L(
-    'This page is built once a design is chosen. The template preview shows the homepage and the Services page.',
+    'The page you are looking for does not exist or has moved. The homepage and the Services page are a good place to start again.',
+    'Stran, ki jo iščete, ne obstaja ali je bila prestavljena. Začnite znova na domači strani ali pri storitvah.',
   ),
-  home: L('Back to the homepage'),
-  services: L('View services'),
+  home: L('Back to the homepage', 'Nazaj na domačo stran'),
+  services: L('View services', 'Oglejte si storitve'),
 }

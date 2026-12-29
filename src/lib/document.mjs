@@ -1,5 +1,5 @@
 // The HTML document every page is wrapped in: one <head>, built the same way
-// for every template, so search and sharing tags never depend on a design.
+// for every page, so search and sharing tags never depend on a page's design.
 import { site } from '../content/site.mjs'
 import { attrs, esc } from './html.mjs'
 import { jsonLdTag, metaTags } from './seo.mjs'

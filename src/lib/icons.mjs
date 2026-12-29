@@ -1,8 +1,8 @@
-// Browser-tab and home-screen icons. A Template draws its icon as one small
-// SVG; the build turns it into the two PNG files browsers ask for, under
-// names that hold a hash of the drawing.
+// Browser-tab and home-screen icons. The design draws its icon as one small
+// SVG (see pages/index.mjs); the build turns it into the two PNG files
+// browsers ask for, under names that hold a hash of the drawing.
 //
-//   const urls = await iconFiles('kontor', svg)   → { png, touch }
+//   const urls = await iconFiles('icon', svg)     → { png, touch }
 //   writeIcons(outDir)                             once, after the last page
 import { createHash } from 'node:crypto'
 import { mkdirSync, writeFileSync } from 'node:fs'

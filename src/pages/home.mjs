@@ -1,13 +1,12 @@
 // The homepage: a hero that is mostly photograph, the five Services as a
 // mosaic of photo tiles, How We Work as a timeline, the Professional Height
 // Cleaning spotlight, where the company works, and the quote band.
-import { home } from '../../content/home.mjs'
-import { capabilities, services } from '../../content/services.mjs'
-import { site } from '../../content/site.mjs'
-import { esc, pick } from '../../lib/html.mjs'
+import { home } from '../content/home.mjs'
+import { capabilities, services } from '../content/services.mjs'
+import { site } from '../content/site.mjs'
+import { esc, pick } from '../lib/html.mjs'
 import { quoteBand, shell } from './layout.mjs'
 import { PHONE, button, icon, lines, photo, photoPreload, photoSet, sentences, t } from './parts.mjs'
-import { text } from './text.mjs'
 
 /** The hero photo: the same picture for <picture> and for its preload. */
 const HERO = {
@@ -35,7 +34,7 @@ function hero({ lang, href }) {
   <div class="hero-photo">${photoSet(HERO.key, lang, { ...HERO.options, eager: true })}</div>
   <div class="hero-copy wrap">
     <p class="eyebrow">${t(home.hero.eyebrow, lang)}</p>
-    <h1 id="hero-title" class="display d-hero mt-5">${lines(home.hero.title, lang, text.homeTitleLines)}</h1>
+    <h1 id="hero-title" class="display d-hero mt-5">${lines(home.hero.title, lang, home.hero.titleLines)}</h1>
     <p class="lead mt-7 max-w-[32rem]">${t(home.hero.lead, lang)}</p>
     <div class="mt-9 flex flex-wrap gap-3.5">
       ${button(href('contact'), pick(home.hero.primary, lang), 'signal')}
@@ -43,7 +42,7 @@ function hero({ lang, href }) {
     </div>
   </div>
 </section>
-<section class="border-t border-steel" aria-label="${t(text.facts, lang)}">
+<section class="border-t border-steel" aria-label="${t(home.factsLabel, lang)}">
   <dl class="wrap facts">${home.facts
     .map(
       (fact) =>
@@ -173,7 +172,7 @@ function howWeWork({ lang }) {
 function heightCleaning({ lang, href }) {
   const spot = home.heightCleaning
   return `<section class="spot" aria-labelledby="cleaning-title">
-  <div class="spot-photo">${photo('height-cleaning-04', lang, { ratio: '1/1', widths: [480, 750, 1200], sizes: '(min-width: 64rem) 50vw, 100vw' })}</div>
+  <div class="spot-photo">${photo(spot.photos[0], lang, { ratio: '4/5', focus: [0.6, 0.45], widths: [480, 750, 1200], sizes: '(min-width: 64rem) 50vw, 100vw' })}</div>
   <div class="spot-copy">
     <p class="eyebrow">${t(spot.eyebrow, lang)}</p>
     <h2 id="cleaning-title" class="display d-1 mt-4">${t(spot.title, lang)}</h2>
@@ -183,8 +182,12 @@ function heightCleaning({ lang, href }) {
       .join('')}</ul>
     <p class="mt-10">${button(href('heightCleaning'), pick(spot.link, lang), 'signal', { arrow: true })}</p>
     <div class="mt-12 grid max-w-[40rem] grid-cols-2 gap-1.5">
-      ${photo('height-cleaning-03', lang, { ratio: '4/3', widths: [320, 480, 640], sizes: '(min-width: 64rem) 20rem, calc(50vw - 1.5rem)', cls: 'block h-auto w-full' })}
-      ${photo('hydro-blasting', lang, { ratio: '4/3', widths: [320, 480, 640], sizes: '(min-width: 64rem) 20rem, calc(50vw - 1.5rem)', cls: 'block h-auto w-full' })}
+      ${spot.photos
+        .slice(1)
+        .map((key) =>
+          photo(key, lang, { ratio: '4/3', widths: [320, 480, 640], sizes: '(min-width: 64rem) 20rem, calc(50vw - 1.5rem)', cls: 'block h-auto w-full' }),
+        )
+        .join('\n      ')}
     </div>
   </div>
 </section>`
@@ -195,7 +198,7 @@ function markets({ lang }) {
   const list = ['DE', 'NL', 'BE', 'SI']
     .map((code) => site.markets.find((market) => market.code === code))
     .map((market) => ({ code: market.code, name: pick(market.name, lang) }))
-  list.push({ code: 'EU', name: pick(text.widerEu, lang) })
+  list.push({ code: 'EU', name: pick(home.markets.widerEu, lang) })
   return `<section aria-labelledby="markets-title">
   <div class="band">
     ${photoSet('racking-sunrise', lang, {
@@ -220,11 +223,22 @@ function markets({ lang }) {
 </section>`
 }
 
-export function homePage(context) {
-  return {
-    body: shell(context, {
-      main: [hero, servicesMosaic, howWeWork, heightCleaning, markets, quoteBand].map((section) => section(context)).join('\n'),
-    }),
-    preload: photoPreload(HERO.key, HERO.options),
-  }
+export default {
+  meta: home.meta,
+  stylesheet: 'src/pages/home.css',
+  card: {
+    title: home.hero.title,
+    breaks: home.hero.titleLines,
+    // The Slovenian headline runs to five lines.
+    size: { sl: 'og-title-long' },
+    photo: { key: 'arena-rigger', ratio: '5/6' },
+  },
+  render(context) {
+    return {
+      body: shell(context, {
+        main: [hero, servicesMosaic, howWeWork, heightCleaning, markets, quoteBand].map((section) => section(context)).join('\n'),
+      }),
+      preload: photoPreload(HERO.key, HERO.options),
+    }
+  },
 }

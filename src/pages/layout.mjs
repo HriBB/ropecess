@@ -1,23 +1,24 @@
-// What every page of this Template has around its content: the skip link,
-// the header that lies over the page's opening photo, the menu for narrow
-// screens, the quote band and the footer.
-import { home, tagline } from '../../content/home.mjs'
-import { NAV, PAGES, site, ui } from '../../content/site.mjs'
-import { attrs, esc, pick } from '../../lib/html.mjs'
+// What every page has around its content: the skip link, the header that lies
+// over the page's opening photo, the menu for narrow screens, the quote band
+// and the footer.
+import { home, tagline } from '../content/home.mjs'
+import { NAV, PAGES, site, ui } from '../content/site.mjs'
+import { attrs, esc, pick } from '../lib/html.mjs'
 import { button, icon, mark, t, wordmark, wordmarkSymbol } from './parts.mjs'
-import { text } from './text.mjs'
 
 const navItems = ({ lang, key, href }) =>
   NAV.map((page) => ({ label: pick(PAGES[page].label, lang), href: href(page), current: page === key }))
 
-/** EN / SL. A language that is not built yet is shown, but is not a link. */
+/** EN / SL: the same page in the other language. */
 function languages({ lang, languages: list }, cls = '') {
-  const item = (l) => {
-    const code = `<span aria-hidden="true">${l.lang.toUpperCase()}</span><span class="sr-only">${esc(l.name)}</span>`
-    if (l.current) return `<a${attrs({ href: l.href, hreflang: l.lang, 'aria-current': 'true', class: 'lang lang-on' })}>${code}</a>`
-    if (l.href) return `<a${attrs({ href: l.href, hreflang: l.lang, class: 'lang' })}>${code}</a>`
-    return `<span${attrs({ 'aria-disabled': 'true', title: pick(ui.languagePending, lang), class: 'lang lang-off' })}>${code}</span>`
-  }
+  const item = (l) =>
+    `<a${attrs({
+      href: l.href,
+      lang: l.lang,
+      hreflang: l.lang,
+      'aria-current': l.current ? 'true' : undefined,
+      class: l.current ? 'lang lang-on' : 'lang',
+    })}><span aria-hidden="true">${l.lang.toUpperCase()}</span><span class="sr-only">${esc(l.name)}</span></a>`
   return `<ul class="flex items-center ${cls}" aria-label="${t(ui.language, lang)}">${list
     .map((l, i) => `<li class="flex items-center">${i ? '<span class="text-muted" aria-hidden="true">/</span>' : ''}${item(l)}</li>`)
     .join('')}</ul>`
@@ -59,7 +60,7 @@ function menu(context) {
   <div class="wrap flex min-h-full flex-col pb-8">
     <div class="flex h-18 flex-none items-center justify-between">
       <a href="${href('home')}" aria-label="${t(ui.home, lang)}" class="-my-2 flex items-center py-2">${mark()}</a>
-      <button type="button" popovertarget="menu" popovertargetaction="hide" class="menu-open" aria-label="${t(ui.closeMenu, lang)}">${icon.close()}${t(text.close, lang)}</button>
+      <button type="button" popovertarget="menu" popovertargetaction="hide" class="menu-open" aria-label="${t(ui.closeMenu, lang)}">${icon.close()}${t(ui.close, lang)}</button>
     </div>
     <nav aria-label="${t(ui.menu, lang)}" class="mt-6">
       <ul class="border-t border-steel">${links}</ul>
@@ -74,7 +75,7 @@ function menu(context) {
 </div>`
 }
 
-/** The full-width orange band that closes every page: phone, email and the way to the Inquiry form. */
+/** The full-width orange band that closes a page: phone, email and the way to the Inquiry form. */
 export function quoteBand({ lang, href }) {
   return `<section class="quote" aria-labelledby="quote-title">
   <div class="wrap grid gap-12 py-20 lg:grid-cols-12 lg:items-end lg:gap-8 lg:py-28">
@@ -93,10 +94,23 @@ export function quoteBand({ lang, href }) {
 </section>`
 }
 
+/** The company's legal details: name, address, VAT ID and registration number. The footer and the Contact page show them. */
+export function companyDetails(lang) {
+  const { street, postalCode, city, country } = site.address
+  return `<address class="leading-relaxed text-fog not-italic">
+          <span class="block font-semibold text-chalk">${esc(site.legalName)}</span>
+          <span class="block">${esc(street)}</span>
+          <span class="block">${esc(postalCode)} ${esc(city)}, ${t(country, lang)}</span>
+        </address>
+        <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 leading-relaxed text-fog">
+          <dt>${t(ui.vatId, lang)}</dt><dd class="text-chalk">${esc(site.vatId)}</dd>
+          <dt>${t(ui.registrationNo, lang)}</dt><dd class="text-chalk">${esc(site.registrationNo)}</dd>
+        </dl>`
+}
+
 function footer(context) {
   const { lang, href, year } = context
   const pages = [{ label: pick(PAGES.home.label, lang), href: href('home') }, ...navItems(context)]
-  const { street, postalCode, city, country } = site.address
   return `<footer class="border-t border-steel bg-graphite">
   <div class="wrap pt-16 pb-10 lg:pt-24">
     <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-12">
@@ -119,19 +133,16 @@ function footer(context) {
       </div>
       <div class="lg:col-span-3">
         <h2 class="eyebrow">${t(ui.footerCompany, lang)}</h2>
-        <address class="mt-4 leading-relaxed text-fog not-italic">
-          <span class="block font-semibold text-chalk">${esc(site.legalName)}</span>
-          <span class="block">${esc(street)}</span>
-          <span class="block">${esc(postalCode)} ${esc(city)}, ${t(country, lang)}</span>
-        </address>
-        <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 leading-relaxed text-fog">
-          <dt>${t(ui.vatId, lang)}</dt><dd class="text-chalk">${esc(site.vatId)}</dd>
-          <dt>${t(ui.registrationNo, lang)}</dt><dd class="text-chalk">${esc(site.registrationNo)}</dd>
-        </dl>
+        <div class="mt-4">
+        ${companyDetails(lang)}
+        </div>
       </div>
     </div>
     <div class="mt-16 border-t border-steel pt-8 text-steel lg:mt-24">${wordmark('block h-auto w-full')}</div>
-    <p class="mt-8 text-sm text-muted">© ${year} ${esc(site.legalName)}</p>
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-sm text-muted">
+      <p>© ${year} ${esc(site.legalName)}</p>
+      <p><a class="foot-link text-muted" href="${href('privacy')}">${t(PAGES.privacy.label, lang)}</a></p>
+    </div>
   </div>
 </footer>`
 }
