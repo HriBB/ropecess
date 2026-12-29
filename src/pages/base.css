@@ -318,17 +318,22 @@
     background-repeat: no-repeat;
     background-size: cover;
   }
-  /* Then the photo comes into focus: site.js adds this class when the file
-     arrives. The clip keeps the blur from spilling over the photo's edges.
-     The photo must not fade in, as that would fade its background too. */
+  /* While its file is arriving, site.js keeps the photo itself out of its
+     box, so that only the placeholder shows and no half-drawn photo. The
+     photo cannot be hidden or faded instead: its background would go too. */
+  .lq-wait {
+    object-position: 200vw 0 !important;
+  }
+  /* Then the photo comes into focus: site.js adds this class when the whole
+     file is there. The clip keeps the blur from spilling over the photo's edges. */
   @media (prefers-reduced-motion: no-preference) {
     .blur-up {
-      animation: blur-up 0.45s ease-out;
+      animation: blur-up 0.5s ease-out;
     }
   }
   @keyframes blur-up {
     from {
-      filter: blur(1rem);
+      filter: blur(1.5rem);
       clip-path: inset(0);
     }
     to {

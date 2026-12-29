@@ -10,8 +10,21 @@ for (const menu of document.querySelectorAll('[popover][data-menu]')) {
   })
 }
 
-// A photo that is still to load comes into focus when it arrives. One that is
-// already there stays as it is.
-for (const image of document.images) {
-  if (!image.complete) image.addEventListener('load', () => image.classList.add('blur-up'), { once: true })
+// A photo that is still to load keeps out of sight until its whole file is
+// there, so that it does not draw itself strip by strip over its placeholder.
+// Then it comes into focus. One that is already there stays as it is.
+for (const image of document.querySelectorAll("img[class*='lq-']")) {
+  if (image.complete) continue
+  image.classList.add('lq-wait')
+  image.addEventListener(
+    'load',
+    () => {
+      image.classList.remove('lq-wait')
+      // A file that took no time, as one from the browser's cache, just appears.
+      const fetched = performance.getEntriesByName(image.currentSrc).at(-1)
+      if (!fetched || fetched.duration > 150) image.classList.add('blur-up')
+    },
+    { once: true },
+  )
+  image.addEventListener('error', () => image.classList.remove('lq-wait'), { once: true })
 }
