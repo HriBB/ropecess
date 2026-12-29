@@ -10,14 +10,13 @@ import { shell } from './layout.mjs'
 import { heroPhoto, icon, pageHero, pageHeroPreload, photo, photoSet, sentences, t } from './parts.mjs'
 
 /**
- * Four people talking on a net among the trees. The wide crop sits a little
- * low in the photo, so their faces stand between the header's scrim and the
- * fade the headline starts on.
+ * A net glowing under UV light, its corner running down to the right. The
+ * upright crops are taken a little left of the middle, where the weave is.
  */
-const crops = heroPhoto(spacenet.hero.photo, { phone: [0.56, 0.5], wide: [0.5, 0.54] })
-// A forest is all fine detail, which makes a heavy file. The phone's picture
-// lies under two scrims, so it can give some of that detail up and arrive sooner.
-const HERO = { ...crops, options: { ...crops.options, quality: 54 } }
+const crops = heroPhoto(spacenet.hero.photo, { phone: [0.46, 0.48], wide: [0.5, 0.48] })
+// Bright lines on black make a heavy file. The phone's picture gives up a
+// little of their sharpness, which the eye does not miss there, and arrives sooner.
+const HERO = { ...crops, options: { ...crops.options, quality: 58 } }
 
 /**
  * The photos of the first two sections, set inside the page's margins: four
@@ -88,7 +87,7 @@ function ways({ lang }) {
 </section>`
 }
 
-/** The nets under UV light: a band as wide as the screen with the text on its dark side, then two more. */
+/** The nets under UV light: a band as wide as the screen with the text on its darkened side, then two more. */
 function night({ lang }) {
   const { eyebrow, title, text, photo: band, photos } = spacenet.night
   return `<section aria-labelledby="night-title">
@@ -98,7 +97,7 @@ function night({ lang }) {
       focus: [0.42, 0.45],
       widths: [480, 750, 1080],
       sizes: '100vw',
-      // Wide screens: a low band; the net keeps to its left, the text stands on the dark right.
+      // Wide screens: a low band; the text stands on its right side, which spacenet.css darkens.
       sources: [{ media: '(min-width: 64rem)', ratio: '21/9', focus: [0.4, 0.42], widths: [1280, 1600, 2000], sizes: '100vw' }],
     })}
     <div class="sn-night-copy wrap">
@@ -174,7 +173,7 @@ export default {
   card: {
     title: spacenet.hero.title,
     size: 'og-title-short',
-    photo: { key: spacenet.hero.photo, ratio: '5/6', focus: [0.56, 0.5] },
+    photo: { key: spacenet.hero.photo, ratio: '5/6', focus: [0.46, 0.48] },
   },
   render(context) {
     return {

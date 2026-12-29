@@ -485,13 +485,6 @@ export const photos = {
     alt: L('Two people sitting on a Space Net among the trees', 'Dva človeka sedita na Space Netu med drevesi'),
     focus: [0.5, 0.45],
   },
-  'spacenet-chillout-people': {
-    alt: L(
-      'Four people sitting and talking on a Space Net in the forest',
-      'Štirje ljudje sedijo in se pogovarjajo na Space Netu v gozdu',
-    ),
-    focus: [0.45, 0.5],
-  },
   'spacenet-making-of': {
     alt: L(
       'Close-up of the hand-woven ropes of a Space Net, a lake behind',
@@ -530,6 +523,12 @@ export const photos = {
     alt: L(
       'Close-up of Space Net ropes glowing green, red and violet in UV light',
       'Vrvi Space Neta od blizu, v UV-svetlobi žarijo zeleno, rdeče in vijolično',
+    ),
+  },
+  'spacenet-neon-glow-next': {
+    alt: L(
+      'A Space Net seen from below, its ropes glowing green, red and violet in UV light',
+      'Space Net od spodaj, njegove vrvi v UV-svetlobi žarijo zeleno, rdeče in vijolično',
     ),
   },
   'spacenet-two-at-night': {

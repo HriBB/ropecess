@@ -88,7 +88,7 @@
 
   /* ── Under UV light ─────────────────────────────────────────────────────
      Phones: the photo, then the text. Wide screens: a band as wide as the
-     screen, the text on the photo's dark right side. */
+     screen, the text on its right side, which a scrim darkens. */
   .sn-night {
     position: relative;
     isolation: isolate;

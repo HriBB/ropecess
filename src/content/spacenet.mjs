@@ -23,7 +23,8 @@ export const spacenet = {
     eyebrow: L('Hand-woven nets for festivals and events', 'Ročno tkane mreže za festivale in dogodke'),
     title: L('Space Net', 'Space Net'),
     button: L('Buy or rent', 'Kupite ali najemite'),
-    photo: 'spacenet-chillout-people',
+    // A net under UV light: the opening photo shows no one's face.
+    photo: 'spacenet-neon-glow',
   },
 
   what: {
@@ -65,8 +66,8 @@ export const spacenet = {
       'With UV and LED lighting, chosen to suit your event, a Space Net stands out beautifully after dark.',
       'Z UV- in LED-osvetlitvijo, prilagojeno vašemu dogodku, Space Net ponoči čudovito izstopa.',
     ),
-    photo: 'spacenet-neon-glow',
-    photos: ['spacenet-neon-glow-closeup', 'spacenet-two-at-night'],
+    photo: 'spacenet-neon-glow-closeup',
+    photos: ['spacenet-neon-glow-next', 'spacenet-two-at-night'],
   },
 
   events: {

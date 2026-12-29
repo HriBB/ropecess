@@ -129,7 +129,6 @@ const PHOTOS = [
   ['spacenet-chillout-festival', `${legacy}/spacenet/spacenet-chillout-festival.jpg`],
   ['spacenet-chillout-from-above', `${legacy}/spacenet/spacenet-chillout-from-above.jpg`],
   ['spacenet-chillout-from-below', `${legacy}/spacenet/spacenet-chillout-from-below.jpg`],
-  ['spacenet-chillout-people', `${legacy}/spacenet/spacenet-chillout-people.jpg`],
   ['spacenet-making-of', `${legacy}/spacenet/spacenet-making-of.jpg`],
   ['spacenet-making-of-01', `${legacy}/spacenet/spacenet-making-of-01.jpg`],
   ['spacenet-making-of-02', `${legacy}/spacenet/spacenet-making-of-02.jpg`],
