@@ -65,7 +65,7 @@ function menu(context) {
     <nav aria-label="${t(ui.menu, lang)}" class="mt-6">
       <ul class="border-t border-steel">${links}</ul>
     </nav>
-    <div class="mt-auto pt-10">
+    <div class="menu-foot mt-auto pt-10">
       ${languages(context, '-ml-3')}
       <p class="mt-4"><a class="display inline-flex min-h-11 items-center text-[2.5rem] text-chalk" href="${site.phone.href}">${esc(site.phone.display)}</a></p>
       <p class="mt-1"><a class="link inline-flex min-h-11 items-center [overflow-wrap:anywhere]" href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>

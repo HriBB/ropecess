@@ -389,6 +389,48 @@
   .menu::backdrop {
     background: var(--color-graphite);
   }
+  /* The menu fades in and out, and its lines rise into place one after
+     another. A browser that does not know these rules shows the menu at once. */
+  .menu {
+    transition:
+      opacity 0.2s ease-out,
+      display 0.2s allow-discrete,
+      overlay 0.2s allow-discrete;
+  }
+  .menu:not(:popover-open) {
+    opacity: 0;
+  }
+  @starting-style {
+    .menu:popover-open {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu:popover-open :is(nav li, .menu-foot) {
+      animation: menu-rise 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .menu:popover-open nav li:nth-child(2) {
+      animation-delay: 0.04s;
+    }
+    .menu:popover-open nav li:nth-child(3) {
+      animation-delay: 0.08s;
+    }
+    .menu:popover-open nav li:nth-child(4) {
+      animation-delay: 0.12s;
+    }
+    .menu:popover-open nav li:nth-child(5) {
+      animation-delay: 0.16s;
+    }
+    .menu:popover-open .menu-foot {
+      animation-delay: 0.22s;
+    }
+  }
+  @keyframes menu-rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
   .menu-link {
     display: flex;
     align-items: center;
