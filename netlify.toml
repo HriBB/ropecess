@@ -3,23 +3,26 @@
   publish = "dist"
 
 # Response headers (cache, security, the noindex X-Robots-Tag) are generated
-# into dist/_headers by the build (src/lib/seo.mjs). dist/404.html is the page
-# Netlify serves, with status 404, at any path the site doesn't have.
+# into dist/_headers by the build (src/lib/seo.mjs), and dist/_redirects names
+# the page Netlify serves, with status 404, at a path the site doesn't have.
 
 [build.environment]
   NODE_VERSION = "24"
   PNPM_VERSION = "11.17.0"
 
-# Template Preview stage: nothing this branch builds may be indexed, in any
-# context, so PUBLIC_INDEXABLE is set nowhere and every response carries
-# "X-Robots-Tag: noindex". When the owner has picked a Template and the full
-# site is built, production becomes indexable by adding:
-#
-#   [context.production.environment]
-#     PUBLIC_INDEXABLE = "true"
-#
-# Deploy previews and branch deploys stay noindex either way.
+# The Inquiry forms post to netlify/functions/inquiry.mjs at /api/inquiry.
+# It reads the mail settings from variables set in the Netlify UI, never from
+# this file: EMAIL_SERVICE or EMAIL_HOST and EMAIL_PORT, EMAIL_USERNAME,
+# EMAIL_PASSWORD, and optionally CONTACT_EMAIL_TO, SPACENET_EMAIL_TO and
+# INQUIRY_SECRET. The top of the function's file says what each one does.
+[functions]
+  directory = "netlify/functions"
+  # One file with the content modules and nodemailer bundled in.
+  node_bundler = "esbuild"
 
-# Visits are counted on the real site only, never on a preview.
+# Only the real site may be indexed and counts visits. Deploy previews and
+# branch deploys send "X-Robots-Tag: noindex" with every response and load no
+# analytics script.
 [context.production.environment]
+  PUBLIC_INDEXABLE = "true"
   PUBLIC_ANALYTICS = "true"

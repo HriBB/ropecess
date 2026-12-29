@@ -22,5 +22,8 @@
     "sharp": "^0.35.6",
     "subset-font": "^2.10.0",
     "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "nodemailer": "^11.4.1"
   }
 }
