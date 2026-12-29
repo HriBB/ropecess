@@ -32,7 +32,7 @@ function header(context, overlay) {
         `<li><a${attrs({ href: item.href, class: 'navlink', 'aria-current': item.current ? 'page' : undefined })}>${esc(item.label)}</a></li>`,
     )
     .join('')
-  return `<header class="${overlay ? 'absolute inset-x-0 top-0 z-30' : 'relative border-b border-steel'}">
+  return `<header class="site-header ${overlay ? 'absolute inset-x-0 top-0 z-30' : 'relative border-b border-steel'}">
   <div class="wrap flex h-18 items-center justify-between gap-6 nav:h-22">
     <a href="${href('home')}" aria-label="${t(ui.home, lang)}" class="-my-2 flex items-center py-2">${mark()}</a>
     <nav aria-label="${t(ui.mainNav, lang)}" class="hidden nav:block">
