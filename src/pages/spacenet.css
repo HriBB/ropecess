@@ -1,0 +1,196 @@
+/* The Space Net page: the nets by day and under UV light, and the Space Net
+   Inquiry form. A little more playful than the pages about work at height:
+   photos overlap and step aside from one another. */
+@import './base.css';
+@import './form.css';
+@source './spacenet.mjs';
+
+@layer components {
+  /* The hero's button points down the page, so its arrow moves that way. */
+  .sn-jump:hover .icon {
+    transform: translateY(0.1875rem);
+  }
+
+  /* Phones: the page is one tall column of photos. A group of them that is
+     still far below the screen is not drawn, so its files are not fetched
+     while the opening photo is loading; the browser draws the group as it
+     comes near. Each group is given about the height it will have, so the
+     page's length barely changes when that happens. (A capture of the whole
+     page in one piece therefore shows the far groups empty: scroll to see them.) */
+  @media (max-width: 47.99rem) {
+    .sn-duo,
+    .sn-pair > div,
+    .sn-night picture,
+    .sn-glow,
+    .sn-events-photo {
+      content-visibility: auto;
+    }
+    .sn-duo {
+      contain-intrinsic-size: auto 78vw;
+    }
+    .sn-night picture {
+      contain-intrinsic-size: auto 75vw;
+    }
+    .sn-glow {
+      contain-intrinsic-size: auto 67vw;
+    }
+  }
+
+  /* ── What it is: two photos, the smaller laid over the larger's corner ── */
+  .sn-duo {
+    position: relative;
+    padding: 0 0 17% 12%;
+  }
+  .sn-duo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .sn-duo-b {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 46%;
+    box-shadow: 0 0 0 var(--seam) var(--color-graphite);
+  }
+
+  /* ── How we set it up: three lines of a list, set large ─────────────── */
+  .sn-ways {
+    border-top: 1px solid var(--color-steel);
+  }
+  .sn-way {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 1.125rem 1.25rem;
+    border-bottom: 1px solid var(--color-steel);
+  }
+  /* Two photos that step aside from each other. Each stands in a box of its
+     own shape, so a phone can leave the lower one undrawn until it is near. */
+  .sn-pair {
+    display: grid;
+    gap: var(--seam);
+  }
+  .sn-pair > div {
+    width: 88%;
+    aspect-ratio: 16 / 9;
+  }
+  .sn-pair > div + div {
+    margin-left: 12%;
+  }
+  .sn-pair img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ── Under UV light ─────────────────────────────────────────────────────
+     Phones: the photo, then the text. Wide screens: a band as wide as the
+     screen, the text on the photo's dark right side. */
+  .sn-night {
+    position: relative;
+    isolation: isolate;
+    background: #08090b;
+  }
+  .sn-night picture {
+    display: block;
+  }
+  .sn-night img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+  .sn-night-copy {
+    padding-block: 3rem 3.5rem;
+  }
+  @media (min-width: 64rem) {
+    .sn-night img {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      height: 100%;
+      object-position: 40% 42%;
+    }
+    .sn-night::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(to left, rgb(8 9 11 / 0.94) 0, rgb(8 9 11 / 0.82) 34%, rgb(8 9 11 / 0) 62%);
+    }
+    .sn-night-copy {
+      display: flex;
+      justify-content: flex-end;
+      padding-block: 10rem 11rem;
+    }
+    .sn-night-text {
+      width: 36%;
+      min-width: 26rem;
+    }
+  }
+  /* Two more, side by side and one height: upright twins on phones, a wide
+     one beside an upright one from tablets up. */
+  .sn-glow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--seam);
+    padding-top: var(--seam);
+    background: #08090b;
+  }
+  /* The <picture> itself is the grid's item: were it taken out of the layout,
+     its <source> would become an (empty) item of its own. */
+  .sn-glow picture {
+    display: block;
+  }
+  .sn-glow img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (min-width: 48rem) {
+    .sn-glow {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+
+  /* ── What it is for: half text, half photo ──────────────────────────── */
+  .sn-events {
+    display: grid;
+    /* Its photo stands under the UV photos: the seam keeps them apart. */
+    margin-top: var(--seam);
+  }
+  .sn-events-copy {
+    padding: 4.5rem var(--gutter) 4rem;
+  }
+  .sn-events-photo {
+    position: relative;
+    aspect-ratio: 1;
+  }
+  .sn-events-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 25% 60%;
+  }
+  @media (min-width: 64rem) {
+    .sn-events {
+      grid-template-columns: 1fr 1fr;
+    }
+    .sn-events-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 7rem clamp(2.5rem, 5.5vw, 6rem) 7rem var(--gutter);
+    }
+    .sn-events-photo {
+      aspect-ratio: auto;
+      min-height: 46rem;
+    }
+  }
+}

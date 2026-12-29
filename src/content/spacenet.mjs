@@ -1,114 +1,103 @@
-// Space Net page: the old site's text in both languages, carried over with
-// its typos fixed. Space Net is a product line with a page of its own; it is
-// not a Service and never appears on the homepage. The page is built in the
-// next phase.
+// Space Net page. Space Net is a product line with a page of its own: nets
+// the team weaves by hand and sets up at festivals and events, to rent or to
+// buy. It is not a Service and never appears on the homepage.
+//
+// Every statement comes from the old site's Space Net copy, tightened and
+// said once: no sizes, no load ratings, no prices, no event or client names.
+// The form's own texts are in content/inquiry.mjs (the kind 'spacenet').
 import { L } from '../lib/html.mjs'
 
 export const spacenet = {
   meta: {
-    title: L('Space Net', 'Space Net'),
+    title: L(
+      'Space Net — Hand-Woven Nets for Festivals and Events | Ropecess',
+      'Space Net — ročno tkane mreže za festivale in dogodke | Ropecess',
+    ),
     description: L(
-      'The Space Net, a hand-woven creation made from thin ropes, is designed for levitation, meditation, and various whimsical activities in the sky.',
-      'Space Net, ročno tkana stvaritev iz tankih vrvi, je namenjena lebdenju, meditaciji in raznim domišljijskim dejavnostim v zraku.',
+      'A Space Net is a net woven by hand from thin ropes, for floating and relaxing above the ground. Rent or buy one for your festival or event, with UV and LED lighting.',
+      'Space Net je mreža, ročno tkana iz tankih vrvi, za lebdenje in sproščanje nad tlemi. Najemite ga ali kupite za svoj festival ali dogodek, tudi z UV- in LED-osvetlitvijo.',
     ),
   },
+
   hero: {
+    eyebrow: L('Hand-woven nets for festivals and events', 'Ročno tkane mreže za festivale in dogodke'),
     title: L('Space Net', 'Space Net'),
-    button: L('Buy or Rent', 'Kupite ali najemite'),
-    photo: 'spacenet-making-of',
+    button: L('Buy or rent', 'Kupite ali najemite'),
+    photo: 'spacenet-chillout-people',
   },
-  sections: {
-    whatIs: {
-      title: L('What is a Space Net?', 'Kaj je Space Net?'),
-      text: [
-        L(
-          'The Space Net, a hand-woven creation made from thin ropes, is designed for levitation, meditation, and various whimsical activities in the sky.',
-          'Space Net, ročno tkana stvaritev iz tankih vrvi, je namenjena lebdenju, meditaciji in raznim domišljijskim dejavnostim v zraku.',
-        ),
-      ],
-    },
-    howWeUse: {
-      title: L('How we use a Space Net?', 'Kako uporabljamo Space Net?'),
-      text: [
-        L(
-          'Our team crafts these nets and sets them up for different occasions. Sometimes they soar high in the air, other times they rest low to the ground, and often they are layered one above the other.',
-          'Naša ekipa te mreže izdela in jih postavi za različne priložnosti. Včasih se dvignejo visoko v zrak, včasih počivajo nizko nad tlemi, pogosto pa so zložene ena nad drugo.',
-        ),
-      ],
-    },
-    howYouMightUse: {
-      title: L('How you might use a Space Net?', 'Kako bi vi lahko uporabili Space Net?'),
-      text: [
-        L(
-          'It is perfect to set up a chill area on festival, event, or any other special occasion. Or even just for fun! We can enhance the setup with UV and LED lighting to make it stand out beautifully at night.',
-          'Idealna je za postavitev sprostitvenega kotička na festivalu, dogodku ali kateri koli drugi posebni priložnosti. Ali pa kar za zabavo! Postavitev lahko nadgradimo z UV- in LED-osvetlitvijo, da ponoči čudovito izstopa.',
-        ),
-      ],
-    },
-    floating: {
-      title: L('Floating above the ground', 'Lebdenje nad tlemi'),
-      text: [
-        L(
-          'Experience the thrill of floating like never before with a Space Net! This innovative setup transforms your outdoor adventures, offering a unique blend of levitation and fun.',
-          'Doživite vznemirjenje lebdenja kot še nikoli prej s Space Netom! Ta inovativna postavitev preoblikuje vaše pustolovščine na prostem in ponuja edinstveno mešanico lebdenja in zabave.',
-        ),
-        L(
-          'Designed for both beginners and seasoned chill-seeking adventurers, a Space Net provides a safe and exhilarating way to relax in a gravity-defying way above the ground.',
-          'Zasnovan tako za začetnike kot za izkušene iskalce sproščanja, Space Net ponuja varen in navdušujoč način za sprostitev nad tlemi, ki kljubuje gravitaciji.',
-        ),
-      ],
-    },
-    events: {
-      title: L('Perfect for events and festivals', 'Popolna za dogodke in festivale'),
-      text: [
-        L(
-          'Imagine setting up a stunning display at your next event or festival, where participants can float above the ground, challenge themselves, and enjoy a captivating atmosphere.',
-          'Predstavljajte si osupljivo postavitev na vašem naslednjem dogodku ali festivalu, kjer lahko udeleženci lebdijo nad tlemi, se izzovejo in uživajo v očarljivi atmosferi.',
-        ),
-        L(
-          'With customizable options for LED and UV lighting, the Space Net creates an enchanting visual experience, especially at night. Whether for a special occasion, team-building event, or just for fun, renting or purchasing a Space Net will elevate your gatherings and leave lasting memories.',
-          'Z možnostjo prilagoditve LED- in UV-osvetlitve Space Net ustvari čarobno vizualno izkušnjo, še posebej ponoči. Bodisi za posebno priložnost, team-building dogodek ali preprosto za zabavo, najem ali nakup Space Neta bo dvignil vaše druženje in pustil trajne spomine.',
-        ),
-        L('Don’t miss out on this extraordinary adventure!', 'Ne zamudite te izjemne pustolovščine!'),
-      ],
-    },
-    rentOrBuy: {
-      title: L('Rent or buy a Space Net?', 'Najemite ali kupite Space Net?'),
-      text: [
-        L(
-          'If you are interested in having one of these nets, feel free to reach out! We can install them at your festival, event, or any special occasion, or even just for fun.',
-          'Če vas zanima ena od teh mrež, nas kontaktirajte! Lahko jih namestimo na vašem festivalu, dogodku ali kateri koli posebni priložnosti, ali pa kar za zabavo.',
-        ),
-        L(
-          'We can enhance the setup with UV and LED lighting to make it stand out beautifully at night.',
-          'Postavitev lahko nadgradimo z UV- in LED-osvetlitvijo, da ponoči čudovito izstopa.',
-        ),
-        L('Please, fill out the form below.', 'Prosimo, izpolnite spodnji obrazec.'),
-      ],
-    },
+
+  what: {
+    eyebrow: L('What is a Space Net?', 'Kaj je Space Net?'),
+    title: L('Woven by hand. Made for floating.', 'Ročno tkan. Narejen za lebdenje.'),
+    text: [
+      L(
+        'A Space Net is a net woven by hand from thin ropes and stretched above the ground. It is made for floating, for meditation, and for whatever else comes to mind once you are up in the air.',
+        'Space Net je mreža, ročno tkana iz tankih vrvi in napeta nad tlemi. Namenjena je lebdenju, meditaciji in vsemu, kar vam pade na misel, ko ste enkrat v zraku.',
+      ),
+      L(
+        'It suits first-timers and seasoned chill-seekers alike: a safe, exhilarating way to relax above the ground.',
+        'Primeren je za začetnike in za izkušene iskalce sprostitve: varen in vznemirljiv način sproščanja nad tlemi.',
+      ),
+    ],
+    photos: ['spacenet-making-of', 'spacenet-making-of-04'],
   },
-  /** Alt texts of the pictures the old page showed, by photo key. */
-  photos: {
-    'spacenet-chillout-people': L('People chilling on a Space Net', 'Ljudje se sproščajo na Space Netu'),
-    'spacenet-making-of-04': L('Crafting a Space Net', 'Izdelava Space Neta'),
-    'spacenet-two-at-night': L('Space Net with neon glow', 'Space Net z neonskim sijajem'),
-    'spacenet-chillout-from-below': L('Space Net chillout', 'Sproščanje na Space Netu'),
-    'spacenet-chillout-festival': L(
-      'People chilling on a Space Net on a festival',
-      'Ljudje se sproščajo na Space Netu na festivalu',
+
+  /** How the team sets the nets up. `when` is the old copy's own "sometimes … other times … often". */
+  ways: {
+    eyebrow: L('How we use it', 'Kako ga uporabljamo'),
+    title: L('Set up to suit the occasion.', 'Postavljen po meri dogodka.'),
+    text: L(
+      'Our team weaves the nets and sets them up for all kinds of occasions.',
+      'Naša ekipa mreže stke in jih postavi za najrazličnejše priložnosti.',
     ),
-    'spacenet-making-of-02': L('Crafting a Space Net next to a lake', 'Izdelava Space Neta ob jezeru'),
-    'spacenet-making-of': L('Making of Space Net', 'Izdelava Space Neta'),
+    items: [
+      { when: L('Sometimes', 'Včasih'), what: L('High in the air', 'Visoko v zraku') },
+      { when: L('Sometimes', 'Včasih'), what: L('Low to the ground', 'Nizko nad tlemi') },
+      { when: L('Often', 'Pogosto'), what: L('One above the other', 'Ena nad drugo') },
+    ],
+    photos: ['spacenet-chillout-from-below', 'spacenet-big-triangle'],
   },
-  form: {
-    name: L('Name', 'Ime'),
-    email: L('Email', 'E-pošta'),
-    message: L('Message', 'Sporočilo'),
-    button: L('Submit', 'Pošlji'),
-    error: L('Form contains errors', 'Obrazec vsebuje napake'),
-    success: L(
-      'Thank you for your inquiry. We will get back to you as soon as possible.',
-      'Hvala za vaše povpraševanje. Odgovorili vam bomo v najkrajšem možnem času.',
+
+  night: {
+    eyebrow: L('After dark', 'Po temi'),
+    title: L('Lit to glow at night.', 'Ponoči zažari.'),
+    text: L(
+      'With UV and LED lighting, chosen to suit your event, a Space Net stands out beautifully after dark.',
+      'Z UV- in LED-osvetlitvijo, prilagojeno vašemu dogodku, Space Net ponoči čudovito izstopa.',
     ),
+    photo: 'spacenet-neon-glow',
+    photos: ['spacenet-neon-glow-closeup', 'spacenet-two-at-night'],
+  },
+
+  events: {
+    eyebrow: L('How you might use it', 'Kako ga lahko uporabite vi'),
+    title: L('Made for festivals and events.', 'Narejen za festivale in dogodke.'),
+    text: L(
+      'A Space Net makes a chill-out area your guests remember: a place to float above the ground, to challenge themselves and to take in the atmosphere.',
+      'Space Net je sprostitveni kotiček, ki si ga gostje zapomnijo: prostor, kjer lebdijo nad tlemi, se preizkusijo in uživajo v vzdušju.',
+    ),
+    items: [
+      L('Festivals', 'Festivali'),
+      L('Events and special occasions', 'Dogodki in posebne priložnosti'),
+      L('Team-building days', 'Team-building dogodki'),
+      L('Or simply for fun', 'Ali kar za zabavo'),
+    ],
+    photo: 'spacenet-chillout-festival',
+  },
+
+  /** The section the hero's button jumps to: it holds the Space Net Inquiry form. */
+  rent: {
+    id: 'rent-or-buy',
+    eyebrow: L('Rent or buy', 'Najem ali nakup'),
+    title: L('A Space Net for your event?', 'Space Net za vaš dogodek?'),
+    text: [
+      L(
+        'Tell us about your festival, event or occasion. We set the net up on site and, if you like, light it with UV and LED.',
+        'Povejte nam kaj o svojem festivalu, dogodku ali priložnosti. Mrežo postavimo na kraju samem in jo po želji osvetlimo z UV- in LED-lučmi.',
+      ),
+      L('Rent one for the occasion, or buy one of your own.', 'Najemite ga za priložnost ali kupite svojega.'),
+    ],
+    direct: L('Or reach us directly', 'Ali nas pokličite oziroma nam pišite'),
+    formTitle: L('Your Space Net Inquiry', 'Vaše povpraševanje za Space Net'),
   },
 }
