@@ -1,0 +1,14 @@
+/* The Contact page: the Inquiry form beside the company's details, and a
+   photo as wide as the screen to close. */
+@import './base.css';
+@import './form.css';
+@source './contact.mjs';
+
+@layer components {
+  .cphoto picture,
+  .cphoto img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}

@@ -1,20 +1,19 @@
 node_modules
 .DS_Store
 
-/.cache
-/build
-/backup
-/photos
+# Build output: dist, and any other folder built with OUT_DIR=dist-…
+/dist*
+
+# The owner's original photos and documents. Curated masters are in assets/photos/.
+/files
+
+# Local checks
 /lighthouse
-_gen
+/test-results
+/playwright-report
+
 .env
-.env.stg
-.env.staging
-.env.prod
 .env.local
-.env.production
-.env.traefik
-.react-router
+
 # Local Netlify folder
 .netlify
-ralph/iteration-*.log

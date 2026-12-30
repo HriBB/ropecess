@@ -1,0 +1,402 @@
+/* The homepage: a hero that is mostly photograph, the facts, the mosaic of
+   Services, How We Work, the Professional Height Cleaning spotlight and where
+   the company works. */
+@import './base.css';
+@source './home.mjs';
+
+@layer components {
+  /* ── Hero ───────────────────────────────────────────────────────────────
+     Phones and tablets: the photo takes most of the screen's height. Two
+     short fades of a set height lie over it, one under the header and one
+     at its foot, where the headline starts. Wide screens: the photo is the
+     right half, top to bottom, and the headline runs into it. */
+  .hero {
+    position: relative;
+    isolation: isolate;
+  }
+  .hero-photo {
+    position: relative;
+    z-index: -1;
+    height: max(16rem, min(118vw, 58svh));
+  }
+  .hero-photo picture {
+    display: block;
+    height: 100%;
+  }
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+  }
+  .hero-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgb(16 18 20 / 0.74) 0, rgb(16 18 20 / 0) 7rem),
+      linear-gradient(to top, #101214 0, rgb(16 18 20 / 0.82) 2.25rem, rgb(16 18 20 / 0) 8rem);
+  }
+  .hero-copy {
+    margin-top: -2.75rem;
+    padding-bottom: 3.5rem;
+  }
+  @media (min-width: 64rem) {
+    .hero-photo {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 50%;
+      height: auto;
+    }
+    .hero-photo::after {
+      background:
+        linear-gradient(to right, #101214 0, rgb(16 18 20 / 0.6) 20%, rgb(16 18 20 / 0) 52%),
+        linear-gradient(to bottom, rgb(16 18 20 / 0.86) 0, rgb(16 18 20 / 0) 26%);
+    }
+    .hero-copy {
+      margin-top: 0;
+      padding-top: 10.5rem;
+      padding-bottom: 5.5rem;
+    }
+  }
+  /* The facts: a list of credits on phones, a band of four on wide screens. */
+  .facts {
+    display: grid;
+  }
+  .fact {
+    display: grid;
+    grid-template-columns: 10.5rem 1fr;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 1.125rem;
+  }
+  .fact + .fact {
+    border-top: 1px solid var(--color-steel);
+  }
+  @media (min-width: 64rem) {
+    .facts {
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: 2rem;
+    }
+    .fact {
+      display: block;
+      padding-block: 1.5rem 1.875rem;
+    }
+    .fact + .fact {
+      border-top: 0;
+    }
+    .fact dd {
+      max-width: 17rem;
+      margin-top: 0.5rem;
+    }
+  }
+
+  /* ── The mosaic of Services ─────────────────────────────────────────── */
+  .mosaic {
+    display: grid;
+    gap: var(--seam);
+    max-width: 110rem;
+    margin-inline: auto;
+  }
+  .tile {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--color-raised);
+  }
+  .tile-a {
+    aspect-ratio: 4 / 5;
+  }
+  /* Phones stack the tiles, a screen each. One that is still far below the
+     screen is not drawn, so its photo is not fetched while the hero is
+     loading; the browser draws it as it comes near. (A capture of the whole
+     page in one piece therefore shows the far tiles empty: scroll to see them.) */
+  @media (max-width: 47.99rem) {
+    .tile {
+      content-visibility: auto;
+    }
+  }
+  .tile > img {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tile:hover > img {
+      transform: scale(1.035);
+    }
+  }
+  /* The scrim belongs to the text, so it is exactly as tall as the text needs. */
+  .tile-body {
+    width: 100%;
+    padding: 5rem var(--gutter) 1.5rem;
+    background: linear-gradient(
+      to top,
+      rgb(16 18 20 / 0.92) 0,
+      rgb(16 18 20 / 0.8) calc(100% - 5rem),
+      rgb(16 18 20 / 0) 100%
+    );
+  }
+  /* The title is the link; it answers to the whole tile. */
+  .tile-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .tile-link:focus-visible {
+    outline: none;
+  }
+  .tile-link:focus-visible::after {
+    outline: 2px solid var(--color-signal);
+    outline-offset: -5px;
+  }
+  .tile-arrow {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: rgb(16 18 20 / 0.72);
+    box-shadow: inset 0 0 0 1.5px rgb(243 244 242 / 0.55);
+    pointer-events: none;
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      box-shadow 0.15s;
+  }
+  .tile:hover .tile-arrow {
+    background: var(--color-signal);
+    color: var(--color-graphite);
+    box-shadow: none;
+  }
+  .tile-f {
+    padding: 2.5rem var(--gutter) 2.75rem;
+    background: var(--color-raised);
+  }
+  @media (min-width: 48rem) {
+    .mosaic {
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: minmax(23rem, auto);
+      padding-inline: var(--gutter);
+    }
+    .tile,
+    .tile-a {
+      aspect-ratio: auto;
+    }
+    .tile-a {
+      grid-row: span 2;
+    }
+    .tile-f {
+      grid-column: span 2;
+      padding: 2.5rem;
+    }
+    .tile-body {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 80rem) {
+    .mosaic {
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: minmax(clamp(21rem, 27vw, 29rem), auto);
+    }
+    .tile-a {
+      grid-column: span 5;
+    }
+    .tile-b {
+      grid-column: span 4;
+    }
+    .tile-c {
+      grid-column: span 3;
+      grid-row: span 2;
+    }
+    .tile-d {
+      grid-column: 6 / span 4;
+    }
+    .tile-e {
+      grid-column: span 7;
+    }
+    .tile-f {
+      grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .tile-body {
+      padding-inline: 1.75rem;
+      padding-bottom: 1.75rem;
+    }
+  }
+
+  /* ── How We Work: a timeline on an orange rope ──────────────────────── */
+  .timeline {
+    position: relative;
+    display: grid;
+    gap: 4rem;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    inset: 0.5rem auto 0 0;
+    width: 2px;
+    background: var(--color-signal);
+  }
+  .step {
+    position: relative;
+  }
+  /* The anchor point of each step, on the rope. */
+  .step::before {
+    content: '';
+    position: absolute;
+    top: 0.25rem;
+    left: calc(-2rem - 6px);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--color-raised);
+    box-shadow: 0 0 0 2px var(--color-signal);
+  }
+  .step-no {
+    display: block;
+    margin-bottom: 1.25rem;
+    font-size: 4.5rem;
+    line-height: 0.78;
+    letter-spacing: 0.01em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-chalk);
+  }
+  @media (min-width: 64rem) {
+    .timeline {
+      gap: 6.5rem;
+      padding-left: 3.5rem;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 8.5rem 1fr;
+    }
+    .step::before {
+      top: 1.75rem;
+      left: calc(-3.5rem - 6px);
+    }
+    .step-no {
+      margin: 0;
+      font-size: 7rem;
+    }
+  }
+
+  /* ── The Professional Height Cleaning spotlight: half photo, half text ── */
+  .spot {
+    display: grid;
+  }
+  .spot-photo {
+    position: relative;
+    aspect-ratio: 1;
+  }
+  .spot-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+  }
+  .spot-copy {
+    padding: 4rem var(--gutter) 5rem;
+  }
+  @media (min-width: 64rem) {
+    .spot {
+      grid-template-columns: 1fr 1fr;
+    }
+    .spot-photo {
+      aspect-ratio: auto;
+      min-height: 48rem;
+    }
+    .spot-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 7rem clamp(2.5rem, 5.5vw, 6rem);
+    }
+  }
+
+  /* ── Where we work: a band of photo with the text on its dark side ──── */
+  .band {
+    position: relative;
+    isolation: isolate;
+  }
+  .band picture {
+    display: contents;
+  }
+  .band img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+  .band-copy {
+    padding-block: 3rem 3.5rem;
+  }
+  @media (min-width: 64rem) {
+    .band img {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      height: 100%;
+      object-position: 62% 50%;
+    }
+    .band::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        to right,
+        rgb(16 18 20 / 0.95) 0,
+        rgb(16 18 20 / 0.88) 48%,
+        rgb(16 18 20 / 0) 86%
+      );
+    }
+    .band-copy {
+      padding-block: 9rem 10rem;
+    }
+    .band-copy > * {
+      max-width: 38rem;
+    }
+  }
+  .markets {
+    display: grid;
+  }
+  .market {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--color-steel);
+  }
+  @media (min-width: 48rem) {
+    .markets {
+      grid-template-columns: repeat(5, 1fr);
+      column-gap: 2rem;
+    }
+    .market {
+      display: block;
+      padding-block: 1.5rem 2rem;
+    }
+    .market > span {
+      display: block;
+    }
+    .market > span + span {
+      margin-top: 0.5rem;
+    }
+  }
+}
