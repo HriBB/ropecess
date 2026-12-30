@@ -23,7 +23,7 @@ export const site = {
   vatId: 'SI39382214',
   registrationNo: '8582815000',
   phone: { display: '+386 40 231 311', href: 'tel:+38640231311', e164: '+38640231311' },
-  email: 'tilen.pogacnik@ropecess.eu',
+  email: 'tilen@ropecess.eu',
   /** Where the company works, most specific first; the last entry covers the rest of the EU. */
   markets: [
     { code: 'SI', name: L('Slovenia', 'Slovenija') },

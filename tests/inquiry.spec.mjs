@@ -49,7 +49,7 @@ test.describe('the Contact form', () => {
     const [mail] = outbox(name)
     expect(mail.subject).toBe(`[Preview] New contact inquiry from ${name}`)
     expect(mail.replyTo).toBe('ana@example.com')
-    expect(mail.to).toBe('tilen.pogacnik@ropecess.eu')
+    expect(mail.to).toBe('tilen@ropecess.eu')
     expect(mail.text).toContain('Company: Gradnje d.o.o.')
     expect(mail.text).toContain('Phone: +386 1 234 56 78')
     expect(mail.text).toContain('Facade inspection, Ljubljana, March.\nSecond line.')
