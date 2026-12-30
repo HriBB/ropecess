@@ -79,7 +79,6 @@ export const home = {
           'Scope, timeline, budget and resources are agreed before anyone leaves the ground. We plan the work, manage the risks and keep you informed at every step.',
           'Obseg, roki, proračun in viri so dogovorjeni, preden kdo zapusti tla. Delo načrtujemo, obvladujemo tveganja in vas sproti obveščamo.',
         ),
-        photo: 'work-plan-drawing',
       },
       {
         id: 'access-plan',
@@ -88,7 +87,6 @@ export const home = {
           'We design the safest and most efficient way to reach the work area, by rope access, rigging or lift platform, so that disruption on site and cost both stay low.',
           'Določimo najvarnejši in najučinkovitejši način dostopa do delovnega mesta – z vrvnim dostopom, vrvnimi sistemi ali dvižno ploščadjo –, da so motnje na objektu in stroški čim manjši.',
         ),
-        photo: 'rope-descender-facade',
       },
       {
         id: 'execution',
@@ -97,7 +95,6 @@ export const home = {
           'Certified technicians carry out the work to the plan, with modern, inspected equipment and strict safety standards.',
           'Certificirani tehniki delo izvedejo po načrtu, s sodobno, pregledano opremo in po strogih varnostnih standardih.',
         ),
-        photo: 'arena-rigger',
       },
     ],
   },
@@ -118,7 +115,7 @@ export const home = {
     ],
     link: L('Explore Height Cleaning', 'Več o čiščenju na višini'),
     /** The large photo, then the two small ones under the text. */
-    photos: ['height-cleaning-12', 'height-cleaning-03', 'hydro-blasting'],
+    photos: ['height-cleaning-05', 'height-cleaning-03', 'hydro-nozzle'],
   },
 
   markets: {

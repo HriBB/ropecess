@@ -10,13 +10,12 @@ import { PHONE, button, icon, lines, photo, photoPreload, photoSet, sentences, t
 
 /** The hero photo: the same picture for <picture> and for its preload. */
 const HERO = {
-  key: 'arena-rigger',
+  key: 'beam-sunset-close',
   options: {
     // Phones: the photo stands upright and takes most of the screen's height
     // (see .hero-photo in home.css). PHONE asks for a file a little less sharp
     // than the screen, so the first screen arrives sooner.
     ratio: '5/6',
-    focus: [0.5, 0.48],
     widths: [480, 640, 750],
     sizes: PHONE,
     quality: 66,
@@ -24,7 +23,7 @@ const HERO = {
       // Wide screens: it fills the right half, top to bottom.
       { media: '(min-width: 64rem)', ratio: '3/4', widths: [640, 960, 1280, 1500], sizes: '50vw' },
       // Tablets: full width again, a little wider than tall, and at their sharpness.
-      { media: '(min-width: 40rem)', ratio: '5/4', focus: [0.5, 0.42], widths: [960, 1280, 1500], sizes: '100vw' },
+      { media: '(min-width: 40rem)', ratio: '5/4', focus: [0.5, 0.55], widths: [960, 1280, 1500], sizes: '100vw' },
     ],
   },
 }
@@ -61,9 +60,9 @@ function hero({ lang, href }) {
 const TILES = {
   'industrial-rope-access': {
     place: 'tile-a',
-    photo: 'steel-climb',
+    photo: 'rack-tower-crane',
     ratio: '4/5',
-    focus: 'object-[50%_30%]',
+    focus: 'object-[40%_80%]',
     sizes: '(min-width: 80rem) 41vw, (min-width: 48rem) 50vw',
   },
   'photovoltaic-module-installation': {
@@ -75,9 +74,9 @@ const TILES = {
   },
   rigging: {
     place: 'tile-c',
-    photo: 'arena-truss-rigger',
+    photo: 'arena-grid',
     ratio: '3/4',
-    focus: 'object-[58%_30%]',
+    focus: 'object-[45%_50%]',
     sizes: '(min-width: 80rem) 25vw, (min-width: 48rem) 50vw',
   },
   'stage-building': {
@@ -134,22 +133,21 @@ function servicesMosaic({ lang, href }) {
 </section>`
 }
 
-/** The photo of each step. The hero is the arena rigger, so Execution shows other work. */
+/** The photo of each step. */
 const STEP_PHOTOS = {
-  'work-plan': { key: 'work-plan-drawing' },
-  'access-plan': { key: 'rope-descender-facade' },
-  execution: { key: 'steel-rigger-low-angle', focus: [0.45, 0.3] },
+  'work-plan': 'work-plan-drawing',
+  'access-plan': 'rope-descender-facade',
+  execution: 'truss-node-rigger',
 }
 
 function howWeWork({ lang }) {
   const step = (item, i) => {
-    const { key, focus } = STEP_PHOTOS[item.id]
     return `<li class="step">
       <span class="step-no display" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
       <div class="min-w-0">
         <h3 class="display d-2">${t(item.title, lang)}</h3>
         <p class="mt-4 max-w-[34rem] text-lg/relaxed text-fog">${t(item.text, lang)}</p>
-        <div class="mt-8">${photo(key, lang, { ratio: '16/10', ...(focus && { focus }), widths: [480, 640, 960, 1280], sizes: '(min-width: 64rem) 42vw, 84vw', cls: 'block h-auto w-full' })}</div>
+        <div class="mt-8">${photo(STEP_PHOTOS[item.id], lang, { ratio: '16/10', widths: [480, 640, 960, 1280], sizes: '(min-width: 64rem) 42vw, 84vw', cls: 'block h-auto w-full' })}</div>
       </div>
     </li>`
   }
@@ -172,7 +170,14 @@ function howWeWork({ lang }) {
 function heightCleaning({ lang, href }) {
   const spot = home.heightCleaning
   return `<section class="spot" aria-labelledby="cleaning-title">
-  <div class="spot-photo">${photo(spot.photos[0], lang, { ratio: '4/5', focus: [0.6, 0.45], widths: [480, 750, 1200], sizes: '(min-width: 64rem) 50vw, 100vw' })}</div>
+  <div class="spot-photo">${photoSet(spot.photos[0], lang, {
+    ratio: '1/1',
+    focus: [0.5, 0.53],
+    widths: [480, 750, 900],
+    sizes: '100vw',
+    // Wide screens: beside the text it is far taller than wide, so the whole upright photo.
+    sources: [{ media: '(min-width: 64rem)', ratio: '9/16', widths: [640, 900], sizes: '50vw' }],
+  })}</div>
   <div class="spot-copy">
     <p class="eyebrow">${t(spot.eyebrow, lang)}</p>
     <h2 id="cleaning-title" class="display d-1 mt-4">${t(spot.title, lang)}</h2>
@@ -230,7 +235,7 @@ export default {
     title: home.hero.title,
     breaks: home.hero.cardLines,
     size: 'og-title-short',
-    photo: { key: 'arena-rigger', ratio: '5/6' },
+    photo: { key: HERO.key, ratio: '5/6' },
   },
   render(context) {
     return {

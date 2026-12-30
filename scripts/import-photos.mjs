@@ -48,6 +48,8 @@ const PHOTOS = [
   ['steel-climb', `${all}/IMG_20211008_153124.jpg`],
   ['steel-climb-reach', `${all}/IMG_20211008_153119.jpg`],
   ['beam-sunset', `${all}/IMG_20211010_111640.jpg`],
+  // The same picture, closer to the technician, for the homepage hero.
+  ['beam-sunset-close', `${all}/IMG_20211010_111640.jpg`, { crop: { left: 0, top: 0.115, width: 0.8, height: 0.8 } }],
   ['steel-rigger-low-angle', `${all}/IMG-20211030-WA0014.jpg`],
   ['racking-hi-vis', `${all}/IMG_20211111_164336.jpg`],
   ['racking-top-down', `${all}/IMG_20200605_174046.jpg`],
@@ -84,6 +86,7 @@ const PHOTOS = [
   ['stage-technician-portrait', `${owner}/IMG_20240702_003535_896.jpg`],
   ['stage-riggers-sky', `${stage}/IMG-20230808-WA0002.jpg`],
   ['stage-truss-hi-vis', `${owner}/20240610_112956.jpg`],
+  ['truss-node-rigger', `${owner}/20230808_114847.jpg`],
 
   // Facades
   ['facade-descent', `${owner}/20241001_095754.heic`],

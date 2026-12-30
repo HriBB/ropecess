@@ -63,6 +63,13 @@ export const photos = {
     ),
     focus: [0.36, 0.5],
   },
+  'beam-sunset-close': {
+    alt: L(
+      'Technician in an orange jacket, helmet and harness seated on a steel beam, the low sun behind',
+      'Tehnik v oranžni jakni, s čelado in v pasu sedi na jeklenem nosilcu, za njim nizko sonce',
+    ),
+    focus: [0.48, 0.5],
+  },
   'steel-rigger-low-angle': {
     alt: L(
       'Technician in orange high-visibility clothing on a steel column, seen from below against a blue sky',
@@ -240,6 +247,13 @@ export const photos = {
       'Tehnik v odsevni jakni, viden skozi črno jekleno truss konstrukcijo',
     ),
     focus: [0.55, 0.4],
+  },
+  'truss-node-rigger': {
+    alt: L(
+      'Rigger in a black helmet working where two black steel trusses meet, seen from below',
+      'Rigger s črno čelado pri delu na stiku dveh črnih jeklenih truss konstrukcij, pogled od spodaj',
+    ),
+    focus: [0.5, 0.56],
   },
 
   // Facades
